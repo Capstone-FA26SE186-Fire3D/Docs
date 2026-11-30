@@ -1,30 +1,32 @@
-# Biên bản bàn giao FET3D (mẫu)
+# Biên bản bàn giao FET3D
 
-Mẫu biên bản bàn giao bản cuối của đồ án FET3D (FA26SE186), theo yêu cầu của Docs#42 (Completion D5). Các phần "Nội dung bàn giao" và "Tình trạng tiêu chí" đã điền theo hiện trạng ngày 16/11/2026; phần ký để trống, điền khi bàn giao thật. Nếu bàn giao ở commit khác, cập nhật [release-manifest.md](release-manifest.md) trước rồi chép lại số liệu vào đây.
+Hồ sơ lập ngày 30/11/2026. Người bàn giao và bên nhận điền thông tin, ngày ký và xác nhận ở mục 5 khi tiếp nhận.
+
+Test Report v1.3 ghi nhận 62 ca đạt, 3 ca lỗi, 2 ca bỏ qua và 23 ca chờ kiểm tra. Lượt 3 ngày 30/11 kiểm tra trực tiếp trên production. D4 và D6 chặn đúng nhưng khác câu thông báo mong đợi. Unit Test v1.3 có 1.396 ca đạt lũy kế. Lượt chạy lại nhóm kiểm thử liên quan đến UT-AI-011 đạt 5/5.
 
 ## 1. Thông tin chung
 
 | Mục | Nội dung |
 | :--- | :--- |
 | Sản phẩm | FET3D — hệ thống tập huấn thoát nạn cháy trên mô hình 3D từ tệp IFC |
-| Bản bàn giao | Bản phát hành 16/11/2026, runtime 2.5.0, ứng dụng Android 1.0.0 (versionCode 1002350) |
-| Ngày lập biên bản | ____/____/________ |
+| Bản bàn giao | Bản ngày 30/11/2026, Android 1.0.0 (1003250), runtime 2.5.0 |
+| Ngày lập biên bản | 30/11/2026 |
 | Địa điểm | |
 
 ## 2. Nội dung bàn giao
 
 ### 2.1. Mã nguồn
 
-Sáu repo trong tổ chức GitHub `Capstone-FA26SE186-Fire3D`, nhánh `main`, đúng commit dưới đây (chi tiết ở [release-manifest mục 1](release-manifest.md#1-commit-main-của-từng-repo)).
+Các commit đầu nhánh `main` ngày 30/11. Bản Android được dựng từ Mobile `df45324`, xem [danh mục phát hành](release-manifest.md).
 
 | Repo | Commit `main` | Nội dung | Đã nhận |
 | :--- | :--- | :--- | :---: |
-| BE | `528f9c4` | API nghiệp vụ .NET | ☐ |
-| AI | `47efb6d` | Dịch vụ AI/RAG FastAPI | ☐ |
-| FE | `51f705b` | Web Next.js | ☐ |
-| Mobile | `7807eee` | Ứng dụng Android React Native/Expo, ghim bản Unity 2.5.0 | ☐ |
-| Unity | `43839c2` | Runtime 3D, worker IFC, worker dựng gói | ☐ |
-| Docs | `ad49be8` hoặc commit mới hơn | Tài liệu dự án | ☐ |
+| BE | `f1c0790` | API nghiệp vụ .NET | ☐ |
+| AI | `c9282c8` | Dịch vụ AI/RAG FastAPI | ☐ |
+| FE | `2a57f9c` | Web Next.js | ☐ |
+| Mobile | `3382c14` | Ứng dụng Android React Native/Expo, ghim bản Unity 2.5.0 | ☐ |
+| Unity | `3fb8ac1` | Runtime 3D, worker IFC, worker dựng gói | ☐ |
+| Docs | `5d81279` | Tài liệu dự án | ☐ |
 
 ### 2.2. Hệ thống đang chạy
 
@@ -40,8 +42,8 @@ Sáu repo trong tổ chức GitHub `Capstone-FA26SE186-Fire3D`, nhánh `main`, �
 
 | Sản phẩm | Nhận dạng | Đã nhận |
 | :--- | :--- | :---: |
-| Gói Android đã ký (AAB) | versionCode 1002350, dựng từ Mobile `7807eee`, sha256 `136146bbf85d361b0d93fd05c17ca88e1f2456365100242a5b51c6f45d712237` | ☐ |
-| Bản Unity ghim trong ứng dụng | Thẻ `unity-runtime-2.5.0-202611151038-portable.1`, sha256 `122cd6a6a347ca364733475c99aae64e5d28684277da0cc1e058efae20708319` | ☐ |
+| Gói Android đã ký (AAB) | versionCode 1003250, Mobile `df45324`, SHA-256 `f77209018064e2ed3e98f5b5c48ce0e74f174466da871bf33fca6b5a91191515` | ☐ |
+| Bản Unity ghim trong ứng dụng | Thẻ `unity-runtime-2.5.0-202611300432-portable.1`, sha256 `b4013b6d605986f6ac7cd0772cf63c3cb1c7d85eab4e78fde98d83e2cb8a6428` | ☐ |
 | Danh mục năng lực runtime | `Unity/Tools/RuntimeCatalog/runtime-2.5.0.json` | ☐ |
 
 ### 2.4. Tài liệu
@@ -57,6 +59,8 @@ Sáu repo trong tổ chức GitHub `Capstone-FA26SE186-Fire3D`, nhánh `main`, �
 | [cau-hinh-va-thu-vien.md](cau-hinh-va-thu-vien.md): hướng dẫn vận hành, tên biến cấu hình, thư viện và giấy phép | ☐ |
 | Báo cáo Review 2 (R1–R5, tài liệu kiểm thử, hai workbook): đang ở máy trưởng nhóm, không nằm trong repo | ☐ |
 
+Bảo xác nhận đã tải AAB lên Google Play và kiểm thử đạt, gồm chế độ Đánh giá. Hai bài v4 ban đêm và v6 trong giờ đã phát hành cho Chung cư UAT 27/11.
+
 ## 3. Tình trạng tiêu chí D5 (Docs#42) ngày 16/11/2026
 
 | Tiêu chí | Tình trạng | Còn thiếu / chờ ai |
@@ -69,7 +73,7 @@ Sáu repo trong tổ chức GitHub `Capstone-FA26SE186-Fire3D`, nhánh `main`, �
 
 Các issue chặn D5: Docs#41 (mở), Docs#10 (mở), Docs#9 (đã đóng), BE#103 (đã đóng).
 
-## 4. Giới hạn đã biết và điểm chưa xác nhận
+## 4. Giới hạn ghi nhận ngày 16/11/2026
 
 - Giới hạn của bản đang chạy (chỉ Android, không có gió, không có nét mặt hoảng loạn, máy ấm lên khi chơi lâu, chưa lên Google Play công khai, …): [README, Giới hạn đã biết](README.md#giới-hạn-đã-biết-của-bản-phát-hành-15112026).
 - Những gì chưa kiểm trực tiếp (commit đang chạy trên máy chủ, runtime đang bật, AAB đã lên kênh thử nghiệm chưa, …): [release-manifest mục 6](release-manifest.md#6-chưa-xác-nhận-trong-lần-rà-này).

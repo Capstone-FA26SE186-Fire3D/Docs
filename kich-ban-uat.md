@@ -8,6 +8,8 @@ Kịch bản này để người dùng thật đi qua bốn vai trò của FET3D
 >
 > **Lượt chạy thật ngày 26–27/11/2026** trên https://fet3d.io.vn do nhóm tự chạy (chưa có người dùng ngoài nhóm): luồng tạo và đăng nhập lần đầu của Chuyên viên PCCC (A12, E1) và luồng Tổ chức → Chuyên viên (B1–B11, E2–E6, D23, D24). Kết quả ghi ở cột Kết quả thực tế với nhãn "Chạy 27/11"; lỗi ghi ở mục 9. Phần C (điện thoại) và các ca D khác chưa chạy.
 
+Test Report v1.3 ghi nhận 62 ca đạt, 3 ca lỗi, 2 ca bỏ qua và 23 ca chờ kiểm tra. Lượt 3 ngày 30/11 kiểm tra trực tiếp trên production. D4 và D6 chặn đúng nhưng khác câu thông báo mong đợi. Unit Test v1.3 có 1.396 ca đạt lũy kế. Lượt chạy lại nhóm kiểm thử liên quan đến UT-AI-011 đạt 5/5.
+
 ## 1. Thông tin lượt kiểm thử
 
 | Mục | Điền |
@@ -111,7 +113,7 @@ Quy ước cột **Đạt / Không đạt**: ghi Đạt, Không đạt, hoặc B
 | C9 | Bấm nút điện thoại để gọi 114 | Hiện "Đang gọi 114…" rồi "Đã gọi 114: báo địa chỉ, tầng đang cháy và số người còn kẹt" | | | | |
 | C10 | (Nếu bài có mất điện) Bấm nút đèn pin ở góc trên, rồi nhặt bình chữa cháy | Đèn pin soi đường; khi cầm bình bằng hai tay, game báo "Đã tắt đèn pin để cầm bình bằng hai tay". Bài không có mất điện thì ghi Bỏ qua | | | | |
 | C11 | Chơi tới khi ra khỏi tòa nhà | Màn **Kết quả phiên** hiện "Không chấm điểm" (cách Học không chấm Đạt/Chưa đạt) | | | | |
-| C12 | Vào lại bài, chọn **Đánh giá**, chơi hết bài | Kết quả là Đạt hoặc Chưa đạt, có lý do và danh sách tiêu chí bằng tiếng Việt | | | | |
+| C12 | Vào lại bài, chọn **Đánh giá**, chơi hết bài | Kết quả là Đạt hoặc Chưa đạt, có lý do và danh sách tiêu chí bằng tiếng Việt | 30/11: Bảo xác nhận đã chơi và kiểm thử chế độ Đánh giá thành công. | Đạt theo người kiểm thử | Chưa ghi điểm hoặc nội dung nhận xét cụ thể. | |
 | C13 | Trong một lượt Đánh giá, thử mở Hỏi AI | Không dùng được AI: "Bạn không thể hỏi AI khi đang làm bài Đánh giá. Hoàn thành hoặc đóng phiên để hỏi lại." | | | | |
 | C14 | Bắt đầu một lượt chơi, tắt mạng giữa chừng, chơi hết | Vẫn chơi được tới hết; kết quả ghi "Kết quả đã lưu trên máy" hoặc "Chờ đồng bộ" | | | | |
 | C15 | Bật mạng lại, mở mục **Kết quả** | Lượt chơi ở C14 được gửi lên và hiện kết quả | | | | |
@@ -270,6 +272,27 @@ Ghi mỗi lỗi một dòng. Mức độ: **Nghiêm trọng** (không làm tiế
 | Tổng | 90 | 46 | 3 | 3 |
 
 Các số trên là của lượt chạy 26–27/11/2026 do nhóm tự chạy; các bước còn trống chưa chạy.
+
+### Lượt bổ sung ngày 30/11/2026
+
+Bảo xác nhận đã quét QR của Chung cư UAT 27/11 và vào bài ban đêm v4 ở chế độ Diễn tập. Trên Redmi Note 10S, APK 1003200 hiển thị chỉ dẫn xuống hai đoạn cầu thang, nhân vật tới điểm tập kết với 3/3 nhiệm vụ. Có ảnh bình đỏ ở ba tầng và bài xuất hiện trong Kết quả gần đây. Bộ ảnh còn thiếu góc chụp chân của từng bình trong sáu vị trí và thời điểm đồng bộ của lượt cuối.
+
+Sau khi tải AAB 1003250 lên Google Play, Bảo xác nhận kiểm thử đạt và đã thực hiện chế độ Đánh giá (C12). Bảng tổng hợp lượt chạy tháng 11 phía trên giữ số liệu theo đợt ghi tại bảng.
+
+### Đối chiếu production lượt 3
+
+- B4a — IFC 159 bản 1 khóa lúc 14:29: 1 lối thoát, 1 điểm tập kết, 7 thiết bị. Đã kiểm giao diện tự động với dữ liệu mô phỏng. Chưa tái lập bước tự điền từ IFC mới trên production.
+- B15 — Production: Chung cư UAT có 13 lượt, 1 học viên, 8 có kết quả. Chưa có đối chứng độc lập loại lượt chạy thử B9.
+- C11 — Web hiển thị hai lượt có hướng dẫn hoàn thành/không chấm điểm. Chưa xác nhận màn cuối trong đúng chế độ Học.
+- D5 — Học viên và Quản trị đều bị chặn trên production, cả hai hiển thị “Không có quyền truy cập”.
+- D9 — Phiên khách mở QR thật trên web: “Đăng nhập để xem công trình”, không liệt kê bài.
+- B16 — CSV production có 17 dòng tổng hợp theo ngày, 15 cột, không tên/email. Tổng 141 lượt và 70 hoàn thành khớp giao diện.
+- C19 — Web vào Thư viện cá nhân. Kết quả Chung cư UAT ngày 30/11: Đánh giá 16:25 hoàn thành/chưa đạt; hai lượt có hướng dẫn 16:24 và 16:15 hoàn thành/không chấm điểm.
+- D4 — Quyền truy cập bị chặn đúng. Thông báo chung “Khu quản lý này dành cho tài khoản tổ chức.” thiếu nội dung riêng về chuẩn bị mô hình IFC theo tiêu chí Excel.
+- D6 — Quyền truy cập bị chặn đúng. Thông báo chung “Khu quản lý này dành cho tài khoản tổ chức.” thiếu nội dung riêng về báo cáo theo tiêu chí Excel.
+
+- C16 — Redmi APK 1003200, Wi‑Fi và dữ liệu di động cùng tắt. Sau khi Bảo bấm Chơi lại từ Bài đã tải, ứng dụng ở bước 1/3 và báo “Không có kết nối mạng. Cần mạng để chuẩn bị, tải gói và bắt đầu phiên mới.” Phiên mới không bắt đầu. Câu hiển thị khác câu mẫu.
+- B4a — 7/7 bài kiểm tra tự động quy tắc hạ tầng đạt trên bộ kiểm thử máy chủ. Bao gồm tạo lối thoát từ cửa IFC đã xác nhận.
 
 ## 12. Biên bản nghiệm thu
 

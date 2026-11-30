@@ -25,7 +25,7 @@ Thư mục này chứa tài liệu sản phẩm và kiến trúc cho **Fire Evac
 | `fire_evacuation_bim_rag_pccc.md` | Thiết kế RAG Python dùng BIM để tạo gợi ý PCCC cần chuyên gia thẩm tra. |
 | `fire3d-web-ux-design.md` | Đặc tả UX web, landing POV 3D, hai hướng nhu cầu, Learn, Góc học tập và ranh giới Android/Unity. |
 | `fire3d-web-implementation.md` | Prototype đã triển khai, khác biệt so với thiết kế đầu, lỗi, giải pháp và giới hạn kiểm chứng. |
-| `release-manifest.md` | Bản phát hành 16/11/2026: commit `main` của từng repo, runtime 2.5.0, bản Unity ghim trong Mobile, phiên bản app và máy chủ production. |
+| `release-manifest.md` | Danh mục ngày 30/11/2026, mã nguồn sáu repo, AAB 1003250 đã ký, runtime 2.5.0 và hai bài v4/v6 đã phát hành. |
 | `huong-dan-hoc-vien.md` | Hướng dẫn cho học viên: cài ứng dụng, đăng nhập, quét QR, tải bài, chơi và đọc kết quả. |
 | `huong-dan-quan-tri.md` | Hướng dẫn cho quản trị FET3D: duyệt kịch bản, phiên bản runtime, thư viện mẫu và bài học. |
 | [`huong-dan-thao-tac-theo-vai-tro.md`](huong-dan-thao-tac-theo-vai-tro.md) | Hướng dẫn thao tác cho mọi vai trò (Khách, tổ chức, Chuyên viên PCCC, quản trị, học viên, trong game): màn hình nào, nút nào, ở góc nào; kèm luồng chuyển việc giữa các vai trò. Lấy theo mã nguồn ngày 29/11/2026. |

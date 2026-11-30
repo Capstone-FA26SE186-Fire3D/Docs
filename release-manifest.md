@@ -1,8 +1,33 @@
-# Bản phát hành 18/11/2026 — danh mục phiên bản
+# Danh mục bản phát hành FET3D ngày 30/11/2026
 
-Tài liệu này ghi lại đúng những gì tạo nên bản phát hành hiện hành của FET3D tính tới ngày 18/11/2026: commit của từng repo, phiên bản runtime, bản Unity được ghim trong ứng dụng, phiên bản ứng dụng, gói Android đã ký và nơi chạy production. Dùng nó để biết "bản đang chạy là bản nào" khi nghiệm thu, báo lỗi hoặc dựng lại. Bản này thay cho danh mục ngày 17/11/2026 (sửa thêm 18/11: chỉ đường, mũi tên cầu thang, tay che mũi; danh mục 17/11 thay cho 16/11); runtime vẫn là 2.5.0. Thay đổi sau 16/11 nằm ở web, ứng dụng Android và bản Unity ghim trong ứng dụng (sửa lỗi sau buổi UAT 16/11), không đổi giao thức hay định dạng gói.
+## Bản bàn giao Android
 
-Cách lấy số liệu: commit đọc bằng `git rev-parse --short origin/main` và `git log -1 --format=%ci origin/main` sau `git fetch origin` tối 17/11/2026 (giờ đổi sang UTC+7 bằng `--date=format-local` với `TZ=UTC-7`, vì commit gộp trên GitHub ghi giờ UTC); các mục còn lại đọc từ tệp trong repo ở đúng commit đó hoặc từ ghi chú bàn giao của nhóm. Mục nào không kiểm được trực tiếp được ghi rõ. Cấu hình (tên biến) và danh mục thư viện, giấy phép ở [cau-hinh-va-thu-vien.md](cau-hinh-va-thu-vien.md); biên bản bàn giao ở [bien-ban-ban-giao.md](bien-ban-ban-giao.md).
+| Thành phần | Phiên bản đã kiểm |
+| --- | --- |
+| Ứng dụng | `com.fet3d.app`, phiên bản 1.0.0. APK 1003200 dùng trên Redmi Note 10S. AAB 1003250 đã ký bằng khóa upload của FET3D. |
+| Tệp bàn giao | `artifacts/apk/mobile-pr128-1003250/FET3D-1003250.aab`, 189.966.405 byte. SHA-256 `f77209018064e2ed3e98f5b5c48ce0e74f174466da871bf33fca6b5a91191515`. |
+| Nguồn dựng | Mobile `df45324`. Unity trong ứng dụng lấy từ `0843487`, runtime 2.5.0, bản ghim `2.5.0-202611300432-portable.1`. |
+| Công trình | Chung cư UAT 27/11, mô hình IFC 159. Bài ban đêm v4 phát hành lúc 15:58, bài trong giờ v6 lúc 16:31 ngày 30/11 (giờ Việt Nam). |
+| Google Play | Bảo xác nhận đã tải bản 1003250 lên và kiểm thử đạt, gồm chế độ Đánh giá. Kênh phân phối và trạng thái xét duyệt công khai chưa được ghi nhận. |
+
+Các commit đầu nhánh `main` đối chiếu trực tiếp trên GitHub ngày 30/11. Commit dựng ứng dụng được ghi riêng ở bảng trên.
+
+| Repo | Commit |
+| --- | --- |
+| AI | `c9282c8` |
+| BE | `f1c0790` |
+| FE | `2a57f9c` |
+| Mobile | `3382c14` |
+| Unity | `3fb8ac1` |
+| Docs | `5d81279` |
+
+Chi tiết lượt thử và nguồn xác nhận nằm trong [kịch bản UAT](kich-ban-uat.md). [Biên bản bàn giao](bien-ban-ban-giao.md) dùng để xác nhận việc tiếp nhận.
+
+---
+
+## Hồ sơ lịch sử ngày 18/11/2026
+
+Các mục đánh số dưới đây ghi lại trạng thái tại ngày 18/11.
 
 ## 1. Commit `main` của từng repo
 
