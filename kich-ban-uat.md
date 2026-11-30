@@ -8,6 +8,8 @@ Kịch bản này để người dùng thật đi qua bốn vai trò của FET3D
 >
 > **Lượt chạy thật ngày 26–27/11/2026** trên https://fet3d.io.vn do nhóm tự chạy (chưa có người dùng ngoài nhóm): luồng tạo và đăng nhập lần đầu của Chuyên viên PCCC (A12, E1) và luồng Tổ chức → Chuyên viên (B1–B11, E2–E6, D23, D24). Kết quả ghi ở cột Kết quả thực tế với nhãn "Chạy 27/11"; lỗi ghi ở mục 9. Phần C (điện thoại) và các ca D khác chưa chạy.
 
+Test Report v1.3 ghi nhận 47 ca đạt, 3 ca lỗi, 3 ca bỏ qua và 37 ca chờ kiểm tra. Unit Test v1.3 có 1.396 ca đạt lũy kế. Lượt chạy lại nhóm kiểm thử liên quan đến UT-AI-011 đạt 5/5.
+
 ## 1. Thông tin lượt kiểm thử
 
 | Mục | Điền |
