@@ -111,7 +111,7 @@ Quy ước cột **Đạt / Không đạt**: ghi Đạt, Không đạt, hoặc B
 | C9 | Bấm nút điện thoại để gọi 114 | Hiện "Đang gọi 114…" rồi "Đã gọi 114: báo địa chỉ, tầng đang cháy và số người còn kẹt" | | | | |
 | C10 | (Nếu bài có mất điện) Bấm nút đèn pin ở góc trên, rồi nhặt bình chữa cháy | Đèn pin soi đường; khi cầm bình bằng hai tay, game báo "Đã tắt đèn pin để cầm bình bằng hai tay". Bài không có mất điện thì ghi Bỏ qua | | | | |
 | C11 | Chơi tới khi ra khỏi tòa nhà | Màn **Kết quả phiên** hiện "Không chấm điểm" (cách Học không chấm Đạt/Chưa đạt) | | | | |
-| C12 | Vào lại bài, chọn **Đánh giá**, chơi hết bài | Kết quả là Đạt hoặc Chưa đạt, có lý do và danh sách tiêu chí bằng tiếng Việt | | | | |
+| C12 | Vào lại bài, chọn **Đánh giá**, chơi hết bài | Kết quả là Đạt hoặc Chưa đạt, có lý do và danh sách tiêu chí bằng tiếng Việt | 30/11: Bảo xác nhận đã chơi và kiểm thử chế độ Đánh giá thành công. | Đạt theo người kiểm thử | Chưa ghi điểm hoặc nội dung nhận xét cụ thể. | |
 | C13 | Trong một lượt Đánh giá, thử mở Hỏi AI | Không dùng được AI: "Bạn không thể hỏi AI khi đang làm bài Đánh giá. Hoàn thành hoặc đóng phiên để hỏi lại." | | | | |
 | C14 | Bắt đầu một lượt chơi, tắt mạng giữa chừng, chơi hết | Vẫn chơi được tới hết; kết quả ghi "Kết quả đã lưu trên máy" hoặc "Chờ đồng bộ" | | | | |
 | C15 | Bật mạng lại, mở mục **Kết quả** | Lượt chơi ở C14 được gửi lên và hiện kết quả | | | | |
@@ -270,6 +270,12 @@ Ghi mỗi lỗi một dòng. Mức độ: **Nghiêm trọng** (không làm tiế
 | Tổng | 90 | 46 | 3 | 3 |
 
 Các số trên là của lượt chạy 26–27/11/2026 do nhóm tự chạy; các bước còn trống chưa chạy.
+
+### Lượt bổ sung ngày 30/11/2026
+
+Bảo xác nhận đã quét QR của Chung cư UAT 27/11 và vào bài ban đêm v4 ở chế độ Diễn tập. Trên Redmi Note 10S, APK 1003200 hiển thị chỉ dẫn xuống hai đoạn cầu thang, nhân vật tới điểm tập kết với 3/3 nhiệm vụ. Có ảnh bình đỏ ở ba tầng và bài xuất hiện trong Kết quả gần đây. Bộ ảnh còn thiếu góc chụp chân của từng bình trong sáu vị trí và thời điểm đồng bộ của lượt cuối.
+
+Sau khi tải AAB 1003250 lên Google Play, Bảo xác nhận kiểm thử đạt và đã thực hiện chế độ Đánh giá (C12). Bảng tổng hợp lượt chạy tháng 11 phía trên giữ số liệu theo đợt ghi tại bảng.
 
 ## 12. Biên bản nghiệm thu
 
