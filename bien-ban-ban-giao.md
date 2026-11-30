@@ -2,7 +2,7 @@
 
 Hồ sơ lập ngày 30/11/2026. Người bàn giao và bên nhận điền thông tin, ngày ký và xác nhận ở mục 5 khi tiếp nhận.
 
-Test Report v1.3 ghi nhận 57 ca đạt, 2 ca lỗi, 2 ca bỏ qua và 29 ca chờ kiểm tra. Đã đối chiếu kết quả ngày 28/11 cho B11, C3–C7, C18, D8, D10 và D11. B4a và D5 cần kiểm lại. Unit Test v1.3 có 1.396 ca đạt lũy kế. Lượt chạy lại nhóm kiểm thử liên quan đến UT-AI-011 đạt 5/5.
+Test Report v1.3 ghi nhận 62 ca đạt, 3 ca lỗi, 2 ca bỏ qua và 23 ca chờ kiểm tra. Lượt 3 ngày 30/11 kiểm tra trực tiếp trên production. D4 và D6 chặn đúng nhưng khác câu thông báo mong đợi. Unit Test v1.3 có 1.396 ca đạt lũy kế. Lượt chạy lại nhóm kiểm thử liên quan đến UT-AI-011 đạt 5/5.
 
 ## 1. Thông tin chung
 
