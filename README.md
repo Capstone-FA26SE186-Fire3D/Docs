@@ -8,6 +8,8 @@ Thư mục này chứa tài liệu sản phẩm và kiến trúc cho **Fire Evac
 
 ## Tài liệu chính
 
+Tài liệu đọc hiểu và kiểm chứng đợt mới: [Review 3 — số liệu IFC, suất học viên và kịch bản demo](review-3/README.md).
+
 | Tệp | Nội dung |
 | :--- | :--- |
 | `fire_evacuation_requirements.md` | Yêu cầu chức năng/phi chức năng của bản cuối và thứ tự phase triển khai. |
