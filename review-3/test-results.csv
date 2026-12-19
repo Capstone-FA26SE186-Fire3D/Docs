@@ -1,0 +1,11 @@
+case_id,issue,fixture_id,ifc_sha256,revision_id,worker_sha,be_sha,fe_sha,apk_version,device,test_method,expected,actual,status,evidence,reviewed_by,reviewed_at
+AUTO-WORKER-01,AI47,synthetic-and-unit-suite,,,base:c9282c8,,,,Windows-dev,pytest-worker-full,No failing or skipped tests,85 passed;0 skipped;1 third-party warning,Đạt,AI/.codex/local/review3-test-results.txt,Codex,2026-12-18
+AUTO-MOBILE-01,Mobile130,,,,,,,,Windows-dev,Node-full-suite,No failing or skipped tests,252 passed;0 skipped;SecureStore simulated,Đạt,Mobile/.codex/local/review3-mobile-fixes-tests.log,Codex,2026-12-18
+CHECK-MOBILE-01,Mobile130,,,,,,,,Windows-dev,TypeScript-check,No type errors,Exit0,Đạt,pnpm typecheck terminal result,Codex,2026-12-18
+AUTO-WEB-01,FE321,,,,,,base:b700108,,Windows-dev,Node-unit-adapter,No failing tests,105 passed,Đạt,FE/.codex/local/review3-fe-fixes-tests.log,Codex,2026-12-18
+AUTO-WEB-02,FE321,synthetic-API-and-IFC,,,,,,,Windows-dev,Playwright-focused-before-final-alignment,Focused browser checks pass,12 passed;before final form alignment changes,Đạt,FE/.codex/local/review3-progress.md,Codex,2026-12-18
+AUTO-WEB-03,FE321,synthetic-service-form,,,,,,,Windows-dev,Playwright-service-fix,Alignment and validation and edit412 pass,4 passed;overlaps other browser runs,Đạt,FE/.codex/local/review3-progress.md,Codex,2026-12-18
+AUTO-WEB-04,FE321,synthetic-service-form,,,,,,,Windows-dev,Playwright-final-build-alignment,All three paired control tops differ at most1px at CSS zoom125and150,2 passed;final build;overlaps service-fix run,Đạt,FE/.codex/local/review3-progress.md,Codex,2026-12-18
+CHECK-WEB-01,FE321,,,,,,base:b700108,,Windows-dev,Lint-typecheck-and-production-build,Commands exit0,Exit0,Đạt,FE/.codex/local/review3-fe-fixes-*.log,Codex,2026-12-18
+AUTO-BE-01,BE257,synthetic-worker-and-transaction-fixtures,,,,base:35a6096,,,Windows-dev,Scoped-dotnet-tests-with-restricted-PostgreSQL,Selected regression scope passes without skips,51 passed;0 failed;0 skipped;not full BE suite,Đạt,BE/.codex/local/review3-fixes-final.log,Codex,2026-12-18
+AUTO-WEB-05,FE321,synthetic-confirmation-API,,,,,,,Windows-dev,Playwright-final-confirmation-regression,Retry conflict revision switch and safe multiline notes pass,13 passed;mock API;not full service acceptance,Đạt,FE/.codex/local/review3-confirmation-verified.log,Codex,2026-12-18
