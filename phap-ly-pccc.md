@@ -8,11 +8,13 @@
 | --- | --- | --- |
 | Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ số 55/2024/QH15 | Luật gốc | Chỉ dẫn chiếu tên; chưa trích điều khoản. |
 | Nghị định 105/2025/NĐ-CP ngày 15/5/2025, hiệu lực 01/7/2025 | Điều 4, 15, 16; Phụ lục I, II; Phụ lục VIII (Mẫu PC04, PC06) | **Đã đọc bản gốc** trên Công báo số 717+718 và 719+720 ngày 31/5/2025 (congbao.chinhphu.vn), ngày 23/11/2026. |
-| Nghị định 347/2026/NĐ-CP | Không liên quan PCCC | **Đã đối chiếu Công báo** ngày 26/11/2026: nghị định này sửa Nghị định 169/2025/NĐ-CP về hoạt động khoa học, công nghệ, không sửa Nghị định 105/2025. Không ảnh hưởng Điều 4, 15, 16 hay Mẫu PC04, PC06. Ghi chú ngày 23/11 (sửa Điều 10, 13, 14, 23, thay một số mẫu) lấy từ nguồn thứ cấp và đã sai; không trích nghị định này trong báo cáo. |
+| [Nghị định 347/2026/NĐ-CP](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/347_2026_nd-cp_08092026_7-signed.signed.pdf) ngày 08/9/2026 | Sửa đổi nhiều nghị định, có Nghị định 105/2025 về PCCC | Đối chiếu lại bản ký ngày 18/12/2026: nhận định cũ “không liên quan PCCC” là sai. Chương II sửa Nghị định 105; Điều 31 khoản 3 thay Mẫu PC01. Không dùng bản PC01 cũ làm mẫu hiện hành. |
 | QCVN 06:2022/BXD và Sửa đổi 1:2023 (an toàn cháy cho nhà và công trình) | Lối thoát nạn | Chỉ dẫn chiếu tên; chưa đối chiếu. |
 | TCVN 3890 (trang bị phương tiện PCCC) | Loại và số lượng thiết bị theo loại nhà | Chỉ dẫn chiếu tên; chưa đối chiếu. |
 
 Quy tắc viết báo cáo: mỗi trích dẫn pháp lý ghi số điều, khoản và số Công báo. Nội dung chưa đối chiếu bản gốc phải ghi rõ là chưa đối chiếu.
+
+**Giới hạn đối chiếu Review 3:** Điều 31 của bản ký trên thay Phụ lục III, IV, Mẫu PC01, PC11, PC12 và bổ sung PC24; không nêu thay PC06 hoặc PC08. Điều 41 quy định hiệu lực chung từ 15/9/2026, có ngoại lệ riêng. Việc này không xác nhận toàn bộ tài liệu bên dưới đã được hợp nhất pháp luật. Các ngưỡng trong code vẫn cần kiểm tra độc lập; không tự đổi thuật toán theo ghi chú cũ. Nguồn gốc của Nghị định 105: [Cổng văn bản Chính phủ](https://vanban.chinhphu.vn/?classid=1&docid=213702&pageid=27160).
 
 ## 2. Nội dung đã đối chiếu của Nghị định 105/2025/NĐ-CP
 
