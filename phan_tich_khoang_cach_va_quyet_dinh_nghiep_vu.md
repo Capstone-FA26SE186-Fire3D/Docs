@@ -10,7 +10,7 @@ Cập nhật ngày 03/10/2026. Requirements, workflow, ERD Markdown, SQL design 
 
 ## Tổng quan quyết định đã chốt
 
-FET3D tiếp tục dùng luồng IFC → 3D → Unity Android → QR → Training → Result. Organization tự soạn hoặc dùng template tùy chọn, kết hợp các mục tiêu đào tạo và gửi PlatformAdmin duyệt trước phát hành. Trainee tự chọn đọc bài, luyện tập hoặc chơi bài đánh giá ngay; lưu từng kết quả và cho thi lại không giới hạn. Không cấp chứng nhận hoặc xây chương trình học theo module/sprint.
+FET3D tiếp tục dùng luồng IFC → 3D → Unity Android → QR → Training → Result. Organization tự soạn hoặc dùng template tùy chọn, kết hợp các mục tiêu đào tạo và gửi Chuyên viên PCCC thẩm định trước phát hành. Trainee tự chọn đọc bài, luyện tập hoặc chơi bài đánh giá ngay; lưu từng kết quả và cho thi lại không giới hạn. Không cấp chứng nhận hoặc xây chương trình học theo module/sprint.
 
 Building có quyền chơi public/private. Mọi người chơi đều đăng nhập bằng tài khoản Trainee; tòa private cần thêm mã tham gia. Gói mua theo từng tòa trong 6 hoặc 12 tháng, gồm phí game, số người giới hạn và quota AI. Quota AI các tòa cộng chung cho Organization; hết quota phải mua thêm trước khi tiếp tục dùng AI tính phí.
 
@@ -25,7 +25,7 @@ Phiếu `GFA26SE133_Phieu-dang-ky_v2.docx` quy định 3D/Unity nhưng không kh
 | Chủ đề | Docs hiện tại trước khi đồng bộ | Quyết định đã chốt |
 | --- | --- | --- |
 | Tạo kịch bản | Organization tự tạo/version scenario; AI có thể tạo bản nháp. | Tự soạn hoặc chọn template rồi tùy chỉnh. Template không bắt buộc; chỉ cấu hình các hành vi game hệ thống hỗ trợ. |
-| Duyệt kịch bản | Organization thực hiện ConfirmForTraining; chưa quy định Admin duyệt nội dung trước publish. | PlatformAdmin duyệt mọi kịch bản trước phát hành; sửa nội dung phải gửi duyệt lại. Readiness kỹ thuật và duyệt nội dung là hai bước riêng. |
+| Duyệt kịch bản | Organization thực hiện ConfirmForTraining; chưa quy định Admin duyệt nội dung trước publish. | Chuyên viên PCCC thẩm định mọi kịch bản trước phát hành (từ định hướng 23/11/2026; trước đó là PlatformAdmin); sửa nội dung phải gửi thẩm định lại. Readiness kỹ thuật và thẩm định nội dung là hai bước riêng. |
 | Mục tiêu | Làm quen không gian và chọn route trong mô phỏng. | Có thể kết hợp sơ tán/thoát thân, nhận biết nguy cơ, dùng thiết bị chữa cháy trong mô phỏng và hỗ trợ người khác, trong phạm vi runtime được hỗ trợ. |
 | Thiết bị và hướng dẫn | Có thư viện runtime và bài viết/tip/video Learn. | Admin quản lý danh mục thiết bị được hỗ trợ và nội dung hướng dẫn; Organization chọn, đặt và cấu hình. Hành vi thiết bị mới cần đội phát triển bổ sung. |
 | Đánh giá | Có score, thời gian, exit sai, exposure, completion và debrief. | Admin cung cấp tiêu chí chuẩn; Organization chỉnh rồi gửi duyệt cùng bài. Hiển thị đạt/chưa đạt, lý do và lưu từng lần; thi lại không giới hạn. |
@@ -34,7 +34,7 @@ Phiếu `GFA26SE133_Phieu-dang-ky_v2.docx` quy định 3D/Unity nhưng không kh
 | Người ngoài | Mọi Trainee xác thực có thể tham gia qua QR; chưa có quyền public/private hoặc mã tham gia. | Public: mọi Trainee đăng nhập được chơi. Private: cần đăng nhập và mã tham gia chung. Không thêm role Visitor hoặc chơi không định danh. |
 | IFC QA | Upload, kiểm tra chất lượng, tạo geometry/package trước publish. | Giữ kiểm tra kỹ thuật trước phát hành; duyệt nội dung không thay thế IFC QA. |
 | Tài chính | Gói Building/tháng; AI vượt quota đối soát cuối kỳ. | Gói Building 6/12 tháng gồm game, hạn mức người và quota AI; hết suất nâng cấp gói, hết quota AI mua thêm trước khi dùng tiếp. |
-| Admin maintain | Quản lý nền tảng, Learn/kho tri thức, gói và quota. | Quản lý template tùy chọn, tiêu chí mẫu, danh mục thiết bị, Learn/blog; duyệt mọi kịch bản và bản sửa. |
+| Admin maintain | Quản lý nền tảng, Learn/kho tri thức, gói và quota. | Quản lý template tùy chọn, tiêu chí mẫu, danh mục thiết bị, Learn/blog; theo dõi thẩm định kịch bản và gán lại Chuyên viên PCCC. |
 | AI/RAG | Hỏi đáp có nguồn, BIM facts và tạo ScenarioDraft. | Hỗ trợ draft của Organization mình; Trainee hỏi về bài có quyền chơi và kết quả cá nhân ngoài lượt đánh giá. Upload không tự đưa toàn bộ kịch bản vào kho RAG. |
 
 ## Hai nhóm nội dung do Admin quản lý
@@ -52,7 +52,7 @@ Ba danh mục dành cho Organization không nằm trong Learn. Hai nhóm có quy
 
 ### Flow 1 - Organization dựng hạ tầng và tình huống theo phương án PC06
 
-> Thiết kế đích theo góp ý của giảng viên hướng dẫn ngày 23/11/2026. Căn cứ: [pháp lý PCCC](phap-ly-pccc.md). Bản đang chạy còn theo luồng cũ, tóm tắt ở cuối mục này.
+> Thiết kế đích theo góp ý của giảng viên hướng dẫn ngày 23/11/2026. Căn cứ: [pháp lý PCCC](phap-ly-pccc.md). Phần đã có mã và phần còn chờ xem [đối chiếu source](implementation-status.md); luồng cũ được tóm tắt ở cuối mục này.
 
 1. **Tạo Building.** Loại công trình chỉ có Chung cư hoặc Trường học (từ tiểu học trở lên; không nhận nhà trẻ, mẫu giáo, mầm non). Organization điền phiếu thông tin cơ sở theo Mẫu PC06 phần II (tên, địa chỉ, người đứng đầu, lực lượng tại chỗ, danh bạ khẩn cấp), số tầng, tổng diện tích sàn, và đính kèm bản PC06 đã ký nếu có. Hệ thống xác định nhóm nguy cơ theo Phụ lục II.
 2. **Upload IFC.** Tệp phải đạt tiêu chí đầu vào (bảng dưới). Tệp sai bị chặn ngay trên máy người dùng kèm lý do cụ thể.
@@ -101,7 +101,7 @@ Web chỉ tự chạy xử lý khi lớp 1 và 2 đều đạt. Lớp 1, 2, 4 th
 
 **Nhật ký luyện tập** cho mỗi tình huống: số lượt luyện, số người tham gia, tỷ lệ đạt, thời gian thoát nạn trung bình, ngày luyện gần nhất; cảnh báo tình huống chưa được luyện trong năm. Bản xuất luôn có dòng: "Số liệu luyện tập trên mô phỏng, mang tính hỗ trợ, không thay buổi thực tập phương án."
 
-**Bản đang chạy (trước định hướng 23/11/2026):** Organization tạo Building với loại công trình là văn bản tự do; upload IFC chỉ kiểm tra đuôi tệp ở web và phần đầu `ISO-10303-21;` ở máy chủ, tải xong là tự chạy xử lý, không có hạn mức theo Organization và worker không dừng sớm khi gặp lỗi chặn; thiết bị PCCC và lối thoát nằm trong từng kịch bản, chưa có lớp hạ tầng khóa; kịch bản chưa có trường đối tượng; PlatformAdmin duyệt kịch bản cùng tiêu chí, chưa có vai trò Chuyên viên PCCC; chưa có bước báo giá riêng và chưa có nhật ký theo tình huống.
+**Luồng cũ, đã được thay (trước định hướng 23/11/2026):** Organization tạo Building với loại công trình là văn bản tự do; upload IFC chỉ kiểm tra đuôi tệp ở web và phần đầu `ISO-10303-21;` ở máy chủ, tải xong là tự chạy xử lý, không có hạn mức theo Organization và worker không dừng sớm khi gặp lỗi chặn; thiết bị PCCC và lối thoát nằm trong từng kịch bản, chưa có lớp hạ tầng khóa; kịch bản chưa có trường đối tượng; PlatformAdmin duyệt kịch bản cùng tiêu chí, chưa có vai trò Chuyên viên PCCC; chưa có bước báo giá riêng và chưa có nhật ký theo tình huống.
 
 IFC QA (Quality Assurance) là kiểm tra dữ liệu/mô hình đủ điều kiện kỹ thuật để tạo game: đọc được file, đơn vị và tầng hợp lệ, cửa/cầu thang/lối thoát được mapping, kết nối sử dụng được. Bước này khác với việc Chuyên viên PCCC thẩm định hạ tầng và tình huống có phù hợp để tập huấn hay không.
 
@@ -117,7 +117,7 @@ IFC QA (Quality Assurance) là kiểm tra dữ liệu/mô hình đủ điều ki
 
 Learn/blog là bài viết, mẹo và video trên web hiện có. Learn trong Unity là mode làm quen không gian; Guided Drill là game luyện tập có gợi ý; Assessment là game mô phỏng giảm/tắt gợi ý và có đánh giá. Đọc blog không tạo tiến độ khóa học hoặc điều kiện mở bài thi.
 
-Admin đặt tiêu chí mẫu, loại bắt buộc/tùy chọn, trọng số và ngưỡng đạt. Organization điều chỉnh theo mục tiêu rồi gửi Admin duyệt cùng kịch bản. Chưa chốt các số cụ thể; không mặc định mức điểm hoặc thời gian chung cho mọi bài.
+Admin đặt tiêu chí mẫu, loại bắt buộc/tùy chọn, trọng số và ngưỡng đạt. Organization điều chỉnh theo mục tiêu rồi gửi Chuyên viên PCCC thẩm định cùng kịch bản. Chưa có bộ số khuyến nghị; không mặc định mức điểm hoặc thời gian chung cho mọi bài.
 
 | Nhóm tiêu chí có thể dùng | Dữ liệu có thể đo | Cách xác định bắt buộc/tùy chọn |
 | --- | --- | --- |
@@ -145,19 +145,19 @@ Khi hết suất, người đã được tính vẫn chơi lại nếu quyền v
 
 **Quota AI:** quota từ các gói Building cộng chung cho Organization để hỏi AI/soạn kịch bản. Hết quỹ phải mua thêm trước khi phát sinh sử dụng AI tính phí tiếp. Phương án này thay cơ chế tự dùng vượt mức rồi đối soát phí cuối kỳ trong Docs cũ. Trainee giữ quota miễn phí riêng, không trừ vào quỹ Organization.
 
-Giá, hạn mức người, lượng/đơn vị quota, điều kiện nâng cấp và hiệu lực quota mua thêm chưa chốt. Phí game gộp vào gói từng tòa; không bổ sung phí chứng nhận hoặc phí riêng từng kịch bản.
+Giá, hạn mức người, lượng quota, phí nâng cấp và thời hạn quota mua thêm do PlatformAdmin đặt trong từng báo giá; không hoàn tiền sau khi đã thanh toán ([quyết định 16/11/2026](fire_evacuation_project_overview.md#quyết-định-còn-mở-và-điều-kiện-chốt)). Phí game gộp vào gói từng tòa; không bổ sung phí chứng nhận hoặc phí riêng từng kịch bản.
 
-### Flow 4 - PlatformAdmin quản lý hai nhóm nội dung và duyệt kịch bản
+### Flow 4 - PlatformAdmin quản lý hai nhóm nội dung và theo dõi thẩm định
 
 1. Duy trì template kịch bản tùy chọn và bộ tiêu chí chấm mẫu.
 2. Quản lý danh mục thiết bị hệ thống hỗ trợ.
 3. Biên tập bài viết/mẹo/video Learn/blog và kiểm tra nguồn dùng cho RAG.
-4. Nhận, duyệt hoặc từ chối kịch bản cùng tiêu chí do Organization gửi; ghi lý do.
-5. Duyệt lại các phiên bản sửa trước khi phát hành.
+4. Theo dõi hạ tầng và kịch bản Organization gửi thẩm định; gán lại cho Chuyên viên PCCC khác khi cần, kèm lý do.
+5. Không cho đạt hoặc chưa đạt thay Chuyên viên PCCC. Phiên bản sửa phải qua Chuyên viên thẩm định lại trước khi phát hành.
 
 Thư viện hỗ trợ Organization cung cấp mẫu/tiêu chí/thiết bị cho các tổ chức, tách khỏi Learn công khai. IFC, mô hình và kịch bản riêng không tự được chia sẻ vào thư viện. Organization có thể tự soạn thay vì dùng template; thiết bị tương tác phải thuộc capability runtime hỗ trợ. Admin cập nhật danh mục không tự tạo chức năng Unity mới.
 
-Template/tiêu chí mẫu có phiên bản. Bài đã phát hành và kết quả cũ giữ nội dung đã pin; áp dụng thay đổi cho bài cần phiên bản mới và gửi duyệt lại.
+Template/tiêu chí mẫu có phiên bản. Bài đã phát hành và kết quả cũ giữ nội dung đã pin; áp dụng thay đổi cho bài cần phiên bản mới và gửi thẩm định lại.
 
 ## Nội dung template và tiêu chí mẫu
 
@@ -170,7 +170,7 @@ Template là khung gợi ý có phiên bản, có thể gồm:
 5. Tiêu chí chấm mẫu: bắt buộc/tùy chọn, trọng số, ngưỡng đạt và điều kiện chưa đạt.
 6. Debrief, bài Learn/blog liên quan và nguồn tham khảo.
 
-Dùng template vẫn phải gửi Admin duyệt bài hoàn chỉnh cùng tiêu chí điều chỉnh. Template không đặt điều kiện học bắt buộc, giới hạn thi lại hoặc chính sách cấp chứng nhận.
+Dùng template vẫn phải gửi Chuyên viên PCCC thẩm định bài hoàn chỉnh cùng tiêu chí điều chỉnh. Template không đặt điều kiện học bắt buộc, giới hạn thi lại hoặc chính sách cấp chứng nhận.
 
 ## AI/RAG và dữ liệu kịch bản
 
@@ -189,11 +189,11 @@ Giữ ranh giới hiện tại: AI trả lời có nguồn hoặc tạo Scenario
 
 ## Những nội dung còn cần chốt
 
-1. Giá gói 6/12 tháng, các mức người và lượng quota AI đi kèm.
-2. Đơn vị quota, giá mua thêm, hiệu lực và cách xử lý quota còn dư khi gia hạn/hết hạn Building.
-3. Giá nâng cấp giữa kỳ và thời hạn dịch vụ sau nâng cấp.
-4. Tiêu chí cụ thể, trọng số, ngưỡng đạt và lỗi khiến chưa đạt; chưa tự đặt 70/80 điểm hay thời gian cụ thể.
-5. Tình huống, thiết bị và bài mẫu ưu tiên triển khai trước trong phạm vi kết hợp mục tiêu đã chốt.
+Giá gói, mức người, quota AI, quota còn dư, phí nâng cấp và hoàn tiền đã chốt theo [quyết định 16/11/2026](fire_evacuation_project_overview.md#quyết-định-còn-mở-và-điều-kiện-chốt): PlatformAdmin đặt trong từng báo giá, tài liệu không cố định con số. Còn lại:
+
+1. Căn cứ để đặt giá: chi phí phục vụ một công trình và mức khách hàng sẵn sàng trả chưa được đo.
+2. Bộ tiêu chí mẫu khuyến nghị: tiêu chí cụ thể, trọng số, ngưỡng đạt và lỗi khiến chưa đạt; chưa tự đặt 70/80 điểm hay thời gian cụ thể.
+3. Tình huống, thiết bị và bài mẫu ưu tiên triển khai trước trong phạm vi kết hợp mục tiêu đã chốt.
 
 Đây là chi tiết còn mở; các quyết định về mô hình duyệt, học/chơi, hạn mức người và gói dịch vụ ở trên đã được chốt.
 

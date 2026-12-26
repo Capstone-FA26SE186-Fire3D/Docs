@@ -52,7 +52,7 @@ PlatformAdmin tạo Draft
 
 ## 2. Workflow quản trị nền tảng
 
-PlatformAdmin có hai khu riêng: thư viện hỗ trợ Organization (template, rubric mẫu, thiết bị) và biên tập Learn công khai. Admin nhận/duyệt mọi phiên bản kịch bản cùng rubric; sửa phải duyệt lại. Không áp dụng bước duyệt kịch bản vào Learn, vốn giữ workflow editorial ở mục 1.2.
+PlatformAdmin có hai khu riêng: thư viện hỗ trợ Organization (template, rubric mẫu, thiết bị) và biên tập Learn công khai. Admin theo dõi việc thẩm định và gán lại mục đang chờ; Chuyên viên PCCC mới cho đạt hoặc chưa đạt từng phiên bản kịch bản cùng rubric, bản sửa phải thẩm định lại. Không áp dụng bước thẩm định kịch bản vào Learn, vốn giữ workflow editorial ở mục 1.2.
 
 1. Người dùng đăng nhập bằng email/password do BE xác minh hoặc Google Sign-In qua Firebase; backend ánh xạ Firebase UID (khi có) sang bản ghi FET3D. `PlatformAdmin` tạo organization và gán ba loại tài khoản nghiệp vụ cần thiết. Mailgun phục vụ OTP đăng ký và reset password, FCM chỉ phục vụ push.
 2. Hệ thống gắn `OrganizationUser` với phạm vi `organizationId` để ownership. Trainee là tài khoản đăng nhập; tòa public tham gia trực tiếp, private cần mã chung trước khi nhận bài/package được phép; session participation pin bài đã chọn và không biến Trainee thành thành viên của organization. Firebase chỉ xác thực Google identity, không quyết định quyền nghiệp vụ.
@@ -173,7 +173,7 @@ Bảng tiêu chí IFC, đối tượng theo loại công trình và nội dung n
 
 ## 4. Workflow scenario và readiness
 
-Organization tự soạn hoặc dùng template tùy chọn, có thể kết hợp mục tiêu sơ tán, nhận biết nguy cơ, dùng thiết bị và hỗ trợ người khác trong capability runtime. Admin cung cấp tiêu chí mẫu; Organization điều chỉnh rồi gửi duyệt cùng kịch bản. PlatformAdmin duyệt mọi phiên bản trước phát hành hoặc từ chối kèm lý do. Sửa nội dung/rubric phải tạo phiên bản mới và gửi duyệt lại. IFC QA/ConfirmForTraining là readiness kỹ thuật, không thay bước duyệt nội dung; release chỉ publish khi cả hai đạt. Phiên và kết quả cũ giữ phiên bản đã pin.
+Organization tự soạn hoặc dùng template tùy chọn, có thể kết hợp mục tiêu sơ tán, nhận biết nguy cơ, dùng thiết bị và hỗ trợ người khác trong capability runtime. Admin cung cấp tiêu chí mẫu; Organization điều chỉnh rồi gửi thẩm định cùng kịch bản. Chuyên viên PCCC được giao thẩm định mọi phiên bản trước phát hành: đạt, hoặc chưa đạt kèm lý do. PlatformAdmin chỉ theo dõi và gán lại người thẩm định. Sửa nội dung/rubric phải tạo phiên bản mới và gửi thẩm định lại. IFC QA/ConfirmForTraining là readiness kỹ thuật, không thay bước thẩm định nội dung; release chỉ publish khi cả hai đạt. Phiên và kết quả cũ giữ phiên bản đã pin.
 
 ```text
 ReadyForScenario hoặc ConfirmedForTraining revision
@@ -184,8 +184,8 @@ ReadyForScenario hoặc ConfirmedForTraining revision
   -> checklist readiness
   -> optional Organization playtest (Trial còn quota thử hoặc Building entitlement Active)
   -> ConfirmForTraining kỹ thuật cho revision/version
-  -> submit phiên bản + rubric cho PlatformAdmin
-  -> Admin duyệt hoặc từ chối kèm lý do; sửa thì gửi lại
+  -> submit phiên bản + rubric, hệ thống giao cho một Chuyên viên PCCC
+  -> Chuyên viên PCCC cho đạt, hoặc chưa đạt kèm lý do; sửa thì gửi lại
   -> readiness record của đúng ScenarioVersion
 ```
 
@@ -195,7 +195,7 @@ ReadyForScenario hoặc ConfirmedForTraining revision
 4. Scenario ghi hazard parameters, time limit, rubric, route weights, seed, interaction config và version để replay được.
 5. Hệ thống chạy validation về route, blocked edge, floor portal, object anchors, package hash, protocol/schema, runtime version và giới hạn hiệu năng.
 6. OrganizationUser có thể chạy thử riêng bằng Mobile/Unity với package đã verify. Khi start, backend kiểm tra Trial còn hạn/còn quota thử hoặc entitlement Building `Active`; playtest không yêu cầu QR, không tạo learner session và không vào learner analytics. Entitlement hết hạn sau start không cắt playtest.
-7. Readiness kỹ thuật được ghi bằng ConfirmForTraining đúng revision/version. Organization gửi phiên bản/rubric cho PlatformAdmin duyệt nội dung; bị từ chối thì chỉnh và gửi lại. Sửa bản đã duyệt phải tạo phiên bản mới và duyệt lại, không đổi phiên bản kết quả cũ.
+7. Readiness kỹ thuật được ghi bằng ConfirmForTraining đúng revision/version. Organization gửi phiên bản/rubric để Chuyên viên PCCC thẩm định nội dung; chưa đạt thì chỉnh và gửi lại. Sửa bản đã đạt phải tạo phiên bản mới và thẩm định lại, không đổi phiên bản kết quả cũ.
 8. Hệ thống audit actor, timestamp, revision, scenario/version và các validation pass/fail. QR không nằm trong checklist vì chưa có release/`Training` để bind.
 
 `ConfirmForTraining` chỉ nói rằng package và scenario version đã sẵn sàng cho phiên tập huấn của đồ án. Nếu geometry, exit hoặc hazard baseline thay đổi thì cần revision mới; nếu chỉ đổi tham số scenario tương thích thì tạo version mới và readiness mới. Không kết quả nào trong workflow này xác nhận mức độ an toàn thực tế.
@@ -207,7 +207,7 @@ ConfirmedForTraining revision + confirmed ScenarioVersion
   -> create immutable TrainingRelease ở Built
   -> persist manifest/content package
   -> create matching Active Training
-  -> verify PlatformAdmin approval đúng ScenarioVersion/rubric
+  -> verify kết quả đạt thẩm định đúng ScenarioVersion/rubric
   -> verify Active Building service entitlement
   -> publish release
   -> keep/generate canonical Building QR
@@ -287,7 +287,7 @@ Nếu thiết bị chưa cài Mobile app, URL/deep link của QR mở landing/tr
 
 ## 7. Workflow training online
 
-Trainee tự chọn đọc Learn/blog, Learn trong Unity, Guided Drill hoặc vào Assessment ngay; không có prerequisite học/luyện. Assessment giảm/tắt gợi ý, chấm đạt/chưa đạt theo rubric đã duyệt và trả lý do/debrief. Lưu từng lần làm; thi lại không giới hạn và không bắt buộc luyện lại. Hoàn thành session không tự đồng nghĩa đạt; lỗi, hủy và chưa sync phải phân biệt với kết quả hợp lệ. Không cấp chứng nhận, không curriculum/module/sprint. Backend chấm Assessment theo rubric đã pin của phiên bản bài: rubric gồm `pass_threshold` (0–1) và danh sách tiêu chí; mỗi tiêu chí so một chỉ số do server tính từ event của Unity (`reached_exit`, `completion_time_seconds`, `wrong_exits`, `hazard_exposure`, `distance_meters`, số lần dùng thiết bị mà runtime đã khai báo) với ngưỡng bằng `gte`/`lte`/`eq`, có cờ bắt buộc và trọng số. Điểm = tổng trọng số tiêu chí đạt / tổng trọng số (lưu theo %). Đạt khi mọi tiêu chí bắt buộc đạt và điểm ≥ ngưỡng; kết quả là `Passed`/`NotPassed`/`Incomplete` (bỏ dở) kèm lý do (`MANDATORY_CRITERION_FAILED`, `BELOW_PASS_THRESHOLD`, `ALL_REQUIREMENTS_MET`…); Learn và Guided Drill là `NotAssessed`. Ngưỡng và trọng số do Organization đặt trong rubric (bắt đầu từ rubric mẫu của Admin) và được Admin duyệt cùng bài; hệ thống không gợi ý con số. Thi lại không giới hạn, mọi lần đều lưu; một người chơi lại hoặc chơi nhiều bài cùng tòa trong kỳ chỉ tính một suất người.
+Trainee tự chọn đọc Learn/blog, Learn trong Unity, Guided Drill hoặc vào Assessment ngay; không có prerequisite học/luyện. Assessment giảm/tắt gợi ý, chấm đạt/chưa đạt theo rubric đã duyệt và trả lý do/debrief. Lưu từng lần làm; thi lại không giới hạn và không bắt buộc luyện lại. Hoàn thành session không tự đồng nghĩa đạt; lỗi, hủy và chưa sync phải phân biệt với kết quả hợp lệ. Không cấp chứng nhận, không curriculum/module/sprint. Backend chấm Assessment theo rubric đã pin của phiên bản bài: rubric gồm `pass_threshold` (0–1) và danh sách tiêu chí; mỗi tiêu chí so một chỉ số do server tính từ event của Unity (`reached_exit`, `completion_time_seconds`, `wrong_exits`, `hazard_exposure`, `distance_meters`, số lần dùng thiết bị mà runtime đã khai báo) với ngưỡng bằng `gte`/`lte`/`eq`, có cờ bắt buộc và trọng số. Điểm = tổng trọng số tiêu chí đạt / tổng trọng số (lưu theo %). Đạt khi mọi tiêu chí bắt buộc đạt và điểm ≥ ngưỡng; kết quả là `Passed`/`NotPassed`/`Incomplete` (bỏ dở) kèm lý do (`MANDATORY_CRITERION_FAILED`, `BELOW_PASS_THRESHOLD`, `ALL_REQUIREMENTS_MET`…); Learn và Guided Drill là `NotAssessed`. Ngưỡng và trọng số do Organization đặt trong rubric (bắt đầu từ rubric mẫu của Admin) và được Chuyên viên PCCC thẩm định cùng bài; hệ thống không gợi ý con số. Thi lại không giới hạn, mọi lần đều lưu; một người chơi lại hoặc chơi nhiều bài cùng tòa trong kỳ chỉ tính một suất người.
 
 ```text
 Unity load package
@@ -300,7 +300,7 @@ Unity load package
 ```
 
 1. Unity load scene, navigation graph, hazard surrogate và luật mode từ manifest/scenario đã pin.
-2. Người chơi tự chọn Learn/Guided Drill/Assessment; không cần học trước. Assessment dùng rubric đã được Admin duyệt, giảm/tắt gợi ý; debrief đạt/chưa đạt lưu theo từng lần và phiên bản bài.
+2. Người chơi tự chọn Learn/Guided Drill/Assessment; không cần học trước. Assessment dùng rubric đã đạt thẩm định, giảm/tắt gợi ý; debrief đạt/chưa đạt lưu theo từng lần và phiên bản bài.
 3. Event có `eventId` ổn định do client tạo, sequence, session ID và schema version. Unity trả event/result qua native Android bridge về React Native/Expo; Mobile gửi dữ liệu đó lên API khi online.
 4. Backend validate grant, release pin và sequence rồi đánh dấu `Completed`, `Aborted` hoặc trạng thái lỗi có lý do.
 5. `Trainee` xem debrief cá nhân; `OrganizationUser` xem aggregate cơ bản.
@@ -342,12 +342,12 @@ Contract bên gửi/nhận và checklist tích hợp được mô tả tại m�
 3. Backend gọi PayOS ngoài transaction DB; returnUrl/cancelUrl chỉ điều hướng. Adapter verify webhook, đối chiếu và ghi payment idempotent.
 4. Payment thành công cấp/gia hạn entitlement từng Building đúng một lần và cộng quota đi kèm vào quỹ Organization. Retry provisioning dùng khóa ổn định, kể cả khi kỳ đã hết hạn, và trả lại entitlement/quota đã cấp thay vì cấp trùng.
 5. Trước hạn 5 ngày nhắc web/email theo entitlement/kỳ, gia hạn chọn lọc từng Building. Hết hạn chặn publish/start mới, giữ dữ liệu và phiên đã start.
-6. Người mới hết suất bị chặn; Organization nâng cấp gói có hạn mức người cao hơn. Nâng cấp giữ identity kỳ hiện tại và không được chồng với kỳ dịch vụ khác đã cam kết. Giá/thời hạn nâng cấp giữa kỳ chưa chốt.
+6. Người mới hết suất bị chặn; Organization nâng cấp gói có hạn mức người cao hơn. Nâng cấp giữ identity kỳ hiện tại và không được chồng với kỳ dịch vụ khác đã cam kết. Phí nâng cấp giữa kỳ do PlatformAdmin đặt trong báo giá nâng cấp ([quyết định 16/11/2026](fire_evacuation_project_overview.md#quyết-định-còn-mở-và-điều-kiện-chốt)).
 7. Khi quota AI Organization hết, chặn request tính phí mới; thanh toán mua thêm quota rồi mới tiếp tục. Payment AI không gia hạn dịch vụ Building.
 
-Gói từng Building có thời hạn 6 hoặc 12 tháng, gộp phí game, hạn mức người và quota AI. Hạn mức đếm Trainee khác nhau theo mã tài khoản đã start game tại Building trong kỳ; đăng nhập, xem bài, preparation và Organization playtest không tính suất. Chơi lại/nhiều kịch bản cùng tòa trong kỳ chỉ một suất; tòa khác tính riêng. Hết suất chặn người mới, người đã tính suất vẫn chơi lại trong quyền/dịch vụ còn hợp lệ; Organization nâng cấp gói nhiều người hơn. Kỳ gia hạn mới tính hạn mức theo kỳ mới. Giá, các mức người và cách tính nâng cấp giữa kỳ chưa chốt.
+Gói từng Building có thời hạn 6 hoặc 12 tháng, gộp phí game, hạn mức người và quota AI. Hạn mức đếm Trainee khác nhau theo mã tài khoản đã start game tại Building trong kỳ; đăng nhập, xem bài, preparation và Organization playtest không tính suất. Chơi lại/nhiều kịch bản cùng tòa trong kỳ chỉ một suất; tòa khác tính riêng. Hết suất chặn người mới, người đã tính suất vẫn chơi lại trong quyền/dịch vụ còn hợp lệ; Organization nâng cấp gói nhiều người hơn. Kỳ gia hạn mới tính hạn mức theo kỳ mới. Giá, mức người và phí nâng cấp giữa kỳ do PlatformAdmin đặt trong từng báo giá ([quyết định 16/11/2026](fire_evacuation_project_overview.md#quyết-định-còn-mở-và-điều-kiện-chốt)); tài liệu không cố định con số.
 
-Quota AI đi kèm các Building cộng chung cho Organization; hết quota phải mua thêm và thanh toán trước khi tiếp tục dùng AI tính phí. Không tự cho dùng vượt quota rồi đối soát cuối kỳ. Trainee giữ quota ngày miễn phí riêng, không trừ quỹ Organization. Đơn vị/lượng quota, hiệu lực và xử lý quota còn dư chưa chốt. Reserve/settle và retry phải chống trừ/cấp quota trùng; timeout reconcile bằng request ID trước khi hoàn hoặc gọi lại.
+Quota AI đi kèm các Building cộng chung cho Organization; hết quota phải mua thêm và thanh toán trước khi tiếp tục dùng AI tính phí. Không tự cho dùng vượt quota rồi đối soát cuối kỳ. Trainee giữ quota ngày miễn phí riêng, không trừ quỹ Organization. Lượng quota và thời hạn do PlatformAdmin đặt trong báo giá; hết hạn thì hết, không cộng dồn sang kỳ sau ([quyết định 16/11/2026](fire_evacuation_project_overview.md#quyết-định-còn-mở-và-điều-kiện-chốt)). Reserve/settle và retry phải chống trừ/cấp quota trùng; timeout reconcile bằng request ID trước khi hoàn hoặc gọi lại.
 
 ## 12. Đánh giá capstone
 

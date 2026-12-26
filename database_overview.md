@@ -19,16 +19,16 @@
 | Nghiệp vụ đích | Representation thiết kế v7; đối chiếu API/runtime và deployment riêng |
 | --- | --- |
 | Template/rubric/thiết bị cho Organization | Catalog/version riêng, quyền PlatformAdmin; không dùng learn_posts làm bảng template hoặc thiết bị |
-| Admin duyệt mọi phiên bản | `scenario_content_reviews` lưu submit/approve/reject đúng scenario version/rubric và lý do; readiness revision_reviews không thay review nội dung |
+| Chuyên viên PCCC thẩm định mọi phiên bản | `scenario_content_reviews` lưu submit/approve/reject đúng scenario version/rubric và lý do; readiness revision_reviews không thay review nội dung |
 | Public/private bằng mã chung | Visibility, hash mã, `access_revision` và grant theo tài khoản; không tạo role Visitor/membership |
 | Thi lại không giới hạn | Không có `max_attempts`; từng session result giữ outcome/rubric riêng |
 | Gói 6/12 tháng và số người | Snapshot gói, seat theo Building/kỳ và nâng cấp hạn mức |
 | AI trả trước | Quota chung từ gói/mua thêm, payment provenance, grant/reservation/usage idempotent; không có period/consent trả sau |
 | Chấm đạt/chưa đạt | Rubric version/approval cùng outcome, điểm và lý do; completion tách khỏi đạt; ngưỡng cấu hình theo rubric |
 
-Gói từng Building có thời hạn 6 hoặc 12 tháng, gộp phí game, hạn mức người và quota AI. Hạn mức đếm Trainee khác nhau theo mã tài khoản đã start game tại Building trong kỳ; đăng nhập, xem bài, preparation và Organization playtest không tính suất. Chơi lại/nhiều kịch bản cùng tòa trong kỳ chỉ một suất; tòa khác tính riêng. Hết suất chặn người mới, người đã tính suất vẫn chơi lại trong quyền/dịch vụ còn hợp lệ; Organization nâng cấp gói nhiều người hơn. Kỳ gia hạn mới tính hạn mức theo kỳ mới. Giá, các mức người và cách tính nâng cấp giữa kỳ chưa chốt.
+Gói từng Building có thời hạn 6 hoặc 12 tháng, gộp phí game, hạn mức người và quota AI. Hạn mức đếm Trainee khác nhau theo mã tài khoản đã start game tại Building trong kỳ; đăng nhập, xem bài, preparation và Organization playtest không tính suất. Chơi lại/nhiều kịch bản cùng tòa trong kỳ chỉ một suất; tòa khác tính riêng. Hết suất chặn người mới, người đã tính suất vẫn chơi lại trong quyền/dịch vụ còn hợp lệ; Organization nâng cấp gói nhiều người hơn. Kỳ gia hạn mới tính hạn mức theo kỳ mới. Giá, mức người và phí nâng cấp giữa kỳ do PlatformAdmin đặt trong từng báo giá ([quyết định 16/11/2026](fire_evacuation_project_overview.md#quyết-định-còn-mở-và-điều-kiện-chốt)); tài liệu không cố định con số.
 
-Quota AI đi kèm các Building cộng chung cho Organization; hết quota phải mua thêm và thanh toán trước khi tiếp tục dùng AI tính phí. Không tự cho dùng vượt quota rồi đối soát cuối kỳ. Trainee giữ quota ngày miễn phí riêng, không trừ quỹ Organization. Đơn vị/lượng quota, hiệu lực và xử lý quota còn dư chưa chốt. Reserve/settle và retry phải chống trừ/cấp quota trùng; timeout reconcile bằng request ID trước khi hoàn hoặc gọi lại.
+Quota AI đi kèm các Building cộng chung cho Organization; hết quota phải mua thêm và thanh toán trước khi tiếp tục dùng AI tính phí. Không tự cho dùng vượt quota rồi đối soát cuối kỳ. Trainee giữ quota ngày miễn phí riêng, không trừ quỹ Organization. Lượng quota và thời hạn do PlatformAdmin đặt trong báo giá; hết hạn thì hết, không cộng dồn sang kỳ sau ([quyết định 16/11/2026](fire_evacuation_project_overview.md#quyết-định-còn-mở-và-điều-kiện-chốt)). Reserve/settle và retry phải chống trừ/cấp quota trùng; timeout reconcile bằng request ID trước khi hoàn hoặc gọi lại.
 
 Không thêm certificate, curriculum/module/sprint hoặc role Visitor. V7 thêm các record/gate cần thiết cho review, quyền private, seat, quota trả trước và learner-safe RAG; không tự đặt giá, quota, expiry/rollover hay rubric threshold. Migration và runtime vẫn phải được triển khai/kiểm thử riêng. Xem [schema v7 contract](schema_v7_contract.md).
 
@@ -319,7 +319,7 @@ Draft ──[Source Accepted]──► Uploaded ──► Processing ──► R
 
 ### 19. `revision_reviews`
 
-Readiness trong bảng hiện có là kiểm tra kỹ thuật. Thiết kế mới yêu cầu thêm PlatformAdmin duyệt nội dung/rubric của từng phiên bản trước publish và duyệt lại bản sửa; mapping review/approval còn cần thiết kế, không coi action hiện tại đã đáp ứng.
+Readiness trong bảng hiện có là kiểm tra kỹ thuật. Nội dung/rubric của từng phiên bản còn phải được Chuyên viên PCCC thẩm định trước publish, bản sửa phải thẩm định lại. Kết quả thẩm định lưu ở `scenario_content_reviews`, tách khỏi readiness trong bảng này.
 
 | Thuộc tính | Giá trị |
 |---|---|

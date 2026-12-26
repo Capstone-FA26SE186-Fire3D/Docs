@@ -123,19 +123,19 @@ Trang công khai giải thích năng lực chuẩn bị công trình, nhập IFC
 
 ### 5.3. Editor 3D và khu vận hành tổ chức
 
-Organization tự soạn hoặc dùng template tùy chọn, có thể kết hợp mục tiêu sơ tán, nhận biết nguy cơ, dùng thiết bị và hỗ trợ người khác trong capability runtime. Admin cung cấp tiêu chí mẫu; Organization điều chỉnh rồi gửi duyệt cùng kịch bản. PlatformAdmin duyệt mọi phiên bản trước phát hành hoặc từ chối kèm lý do. Sửa nội dung/rubric phải tạo phiên bản mới và gửi duyệt lại. IFC QA/ConfirmForTraining là readiness kỹ thuật, không thay bước duyệt nội dung; release chỉ publish khi cả hai đạt. Phiên và kết quả cũ giữ phiên bản đã pin.
+Organization tự soạn hoặc dùng template tùy chọn, có thể kết hợp mục tiêu sơ tán, nhận biết nguy cơ, dùng thiết bị và hỗ trợ người khác trong capability runtime. Admin cung cấp tiêu chí mẫu; Organization điều chỉnh rồi gửi thẩm định cùng kịch bản. Chuyên viên PCCC được giao thẩm định mọi phiên bản trước phát hành: đạt, hoặc chưa đạt kèm lý do. PlatformAdmin chỉ theo dõi và gán lại người thẩm định. Sửa nội dung/rubric phải tạo phiên bản mới và gửi thẩm định lại. IFC QA/ConfirmForTraining là readiness kỹ thuật, không thay bước thẩm định nội dung; release chỉ publish khi cả hai đạt. Phiên và kết quả cũ giữ phiên bản đã pin.
 
 Khu `OrganizationUser` dùng Three.js cho preview/editor: chọn tầng, xoay/zoom, ẩn lớp, chọn đối tượng, đặt và chỉnh các thành phần kịch bản được runtime hỗ trợ. Editor có lưu nháp, undo/redo, validation, issue và tạo scenario version; nhiều scenario có thể dùng chung geometry. Fire, smoke, spread, blocked route, extinguisher/towel/water, spawn, goal và thời lượng được lưu tách khỏi geometry. Editor không có cấu hình gió (bỏ ngày 15/11/2026).
 
 Preview web chỉ minh họa timeline và hiệu ứng. Playtest đầy đủ dùng app Unity với quyền thử riêng, không phát hành bản nháp qua QR Trainee. Trợ lý AI của tổ chức có thể đề xuất hoặc tạo draft có nguồn, nhưng không tự sửa editor hay publish.
 
-Khu billing hiển thị gói từng Building 6/12 tháng, phí game, số người đã dùng/còn lại và thời hạn; có CTA nâng cấp gói khi hết suất. Khu AI usage hiển thị quỹ Organization được cấp/đã dùng/còn lại, lịch sử và CTA mua thêm khi hết; không cho dùng overage rồi trả cuối kỳ. Quota AI đi kèm các Building cộng chung cho Organization; hết quota phải mua thêm và thanh toán trước khi tiếp tục dùng AI tính phí. Không tự cho dùng vượt quota rồi đối soát cuối kỳ. Trainee giữ quota ngày miễn phí riêng, không trừ quỹ Organization. Đơn vị/lượng quota, hiệu lực và xử lý quota còn dư chưa chốt. Reserve/settle và retry phải chống trừ/cấp quota trùng; timeout reconcile bằng request ID trước khi hoàn hoặc gọi lại.
+Khu billing hiển thị gói từng Building 6/12 tháng, phí game, số người đã dùng/còn lại và thời hạn; có CTA nâng cấp gói khi hết suất. Khu AI usage hiển thị quỹ Organization được cấp/đã dùng/còn lại, lịch sử và CTA mua thêm khi hết; không cho dùng overage rồi trả cuối kỳ. Quota AI đi kèm các Building cộng chung cho Organization; hết quota phải mua thêm và thanh toán trước khi tiếp tục dùng AI tính phí. Không tự cho dùng vượt quota rồi đối soát cuối kỳ. Trainee giữ quota ngày miễn phí riêng, không trừ quỹ Organization. Lượng quota và thời hạn do PlatformAdmin đặt trong báo giá; hết hạn thì hết, không cộng dồn sang kỳ sau ([quyết định 16/11/2026](fire_evacuation_project_overview.md#quyết-định-còn-mở-và-điều-kiện-chốt)). Reserve/settle và retry phải chống trừ/cấp quota trùng; timeout reconcile bằng request ID trước khi hoàn hoặc gọi lại.
 
 ### 5.4. Thư viện Organization và quản trị riêng
 
 **Thư viện hỗ trợ Organization** gồm template kịch bản tùy chọn, bộ tiêu chí chấm mẫu và danh mục thiết bị game đã được runtime hỗ trợ. PlatformAdmin duy trì các nội dung chuẩn; OrganizationUser dùng để soạn/cấu hình bài trong khu quản lý đã đăng nhập. Thư viện này tách khỏi **Learn công khai** trên web: bài viết, mẹo và video cho mọi người đọc không cần đăng nhập; lưu bài/hỏi AI cần đăng nhập. Learn giữ quy trình biên tập hiện tại và không có bước duyệt bài riêng. Mode Learn trong Unity là trải nghiệm làm quen không gian, không phải blog. IFC, mô hình và kịch bản riêng của Organization không tự được chia sẻ vào thư viện.
 
-Trong khu Organization đã đăng nhập, tách thư viện thành template, tiêu chí mẫu và thiết bị. Organization chọn mẫu hoặc tự soạn trong editor, chỉnh rubric và gửi duyệt; hiển thị trạng thái chờ/được duyệt/từ chối cùng lý do theo từng phiên bản. Khu Admin có phần duy trì ba danh mục và hàng chờ duyệt kịch bản; biên tập Learn nằm ở khu riêng. Danh mục thiết bị không cho tạo behavior Unity mới chỉ bằng thao tác CMS.
+Trong khu Organization đã đăng nhập, tách thư viện thành template, tiêu chí mẫu và thiết bị. Organization chọn mẫu hoặc tự soạn trong editor, chỉnh rubric và gửi thẩm định; hiển thị trạng thái chờ thẩm định/đạt/chưa đạt cùng lý do theo từng phiên bản. Khu Admin có phần duy trì ba danh mục và hàng chờ duyệt kịch bản; biên tập Learn nằm ở khu riêng. Danh mục thiết bị không cho tạo behavior Unity mới chỉ bằng thao tác CMS.
 
 ## 6. Learn và Góc học tập
 
@@ -231,7 +231,7 @@ FE hiện dùng Next.js App Router, TypeScript, Tailwind/Radix và Three.js. Aut
 - Bản dựng phải kiểm tra ảnh chụp ở desktop/mobile, frame sáng nhất để đo tương phản, loading WebGL, tab ẩn, cuộn nhanh/ngược, focus keyboard và tài nguyên renderer.
 
 - Thư viện Organization có ba nhóm riêng và không xuất hiện như bài Learn công khai; Admin editorial Learn giữ nguyên cơ chế.
-- Kịch bản/rubric được Admin duyệt trước publish; bản sửa hiển thị chờ duyệt lại.
+- Kịch bản/rubric được Chuyên viên PCCC thẩm định trước publish; bản sửa hiển thị chờ thẩm định lại.
 - Hết suất chặn người mới và dẫn Organization nâng cấp; người đã tính suất chơi lại được. Hết quota AI dẫn mua thêm trả trước.
 
 ## 10. Tài liệu liên quan
