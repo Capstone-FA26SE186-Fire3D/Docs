@@ -1,6 +1,6 @@
 # Hướng dẫn cho quản trị FET3D
 
-Hướng dẫn này dành cho người giữ tài khoản quản trị FET3D (vai trò PlatformAdmin). Nó nói về bốn việc: duyệt kịch bản của tổ chức, quản lý phiên bản runtime, quản lý thư viện mẫu và quản lý bài học công khai.
+Hướng dẫn này dành cho người giữ tài khoản quản trị FET3D (vai trò PlatformAdmin). Nó nói về bốn việc: theo dõi thẩm định, quản lý phiên bản runtime, quản lý thư viện mẫu và quản lý bài học công khai.
 
 > **Nguồn và mức xác nhận.** Tên trang, tên nút và câu chữ lấy từ mã nguồn web (FE `main` `7be3008`) của [bản phát hành 15/11/2026](release-manifest.md) và từ [luồng nghiệp vụ](fire-evacuation-training-workflows.md). Người viết chưa bấm lại từng bước trên trang production trong lần soạn này; chỗ nào chưa xác nhận trên màn hình thật được ghi **(chưa xác nhận trên màn hình thật)**.
 
@@ -11,47 +11,45 @@ Hướng dẫn này dành cho người giữ tài khoản quản trị FET3D (va
 
 | Nhóm | Mục |
 | :--- | :--- |
-| Xử lý công việc | Tổng quan · **Duyệt kịch bản** · Hỗ trợ & nhật ký |
+| Xử lý công việc | Tổng quan · **Theo dõi thẩm định** · Hỗ trợ & nhật ký |
 | Quản lý hệ thống | Tài khoản · Tổ chức · **Phiên bản runtime** |
 | Quản lý nội dung | **Bài học** · **Thư viện mẫu** · AI & nguồn tri thức |
 | Thương mại | Dịch vụ & thanh toán |
 
 Tài khoản không phải quản trị mở các trang này sẽ thấy "Không có quyền truy cập". Tài khoản quản trị không tạo được bằng màn đăng ký hay bằng Google.
 
-## 2. Duyệt kịch bản và phát hành nội dung
+## 2. Theo dõi thẩm định
+
+> Mục này viết lại ngày 26/12/2026 theo mã nguồn web (FE `main` `c3f87e4`). Từ BE#211 và BE#245, quản trị không còn duyệt hoặc từ chối nội dung.
 
 ### 2.1. Ai làm gì
 
-Một bài tập đến tay học viên qua các bước sau. Quản trị chỉ làm bước 3.
-
 | Bước | Người làm | Việc |
 | :--- | :--- | :--- |
-| 1 | Tổ chức | Tải mô hình IFC, xác nhận mô hình dùng được cho huấn luyện, soạn kịch bản và tiêu chí chấm |
-| 2 | Tổ chức | Tạo phiên bản từ bản nháp, chạy thử, rồi **Gửi duyệt nội dung** |
-| 3 | **Quản trị** | **Duyệt nội dung** hoặc **Từ chối** đúng phiên bản đó |
-| 4 | Tổ chức | **Phát hành và tạo mã QR** khi nội dung đã được duyệt, điều kiện kỹ thuật đã đạt và công trình còn dịch vụ |
+| 1 | Tổ chức | Tải mô hình IFC, lập hạ tầng PCCC rồi **Gửi thẩm định** |
+| 2 | **Chuyên viên PCCC** | Cho hạ tầng **Đạt thẩm định** hoặc **Chưa đạt** kèm lý do; đạt thì hạ tầng được khóa |
+| 3 | Tổ chức | Soạn kịch bản và tiêu chí chấm, tạo phiên bản, chạy thử, rồi **Gửi thẩm định** |
+| 4 | **Chuyên viên PCCC** | Cho đúng phiên bản đó **Đạt thẩm định** hoặc **Chưa đạt** kèm lý do |
+| 5 | Tổ chức | Phát hành và tạo mã QR khi đã đạt thẩm định, điều kiện kỹ thuật đã đạt và công trình còn dịch vụ |
 
-Duyệt nội dung **không phải** là phát hành: sau khi bạn duyệt, tổ chức mới là bên bấm phát hành. Việc duyệt cũng không phải là chứng nhận an toàn PCCC.
+Quản trị tạo tài khoản Chuyên viên PCCC, theo dõi hàng chờ và gán lại người thẩm định. Quản trị không cho đạt hoặc chưa đạt thay Chuyên viên. Đạt thẩm định không phải là phê duyệt phương án PC06 và không phải chứng nhận PCCC.
 
-### 2.2. Các bước duyệt
+### 2.2. Xem hàng chờ
 
-1. Mở **Duyệt kịch bản**. Trang hiện hàng chờ với các cột Kịch bản, Tổ chức · Công trình, Gửi lúc, Trạng thái. Lọc theo trạng thái **Chờ duyệt**, **Đã duyệt**, **Từ chối**, hoặc theo tổ chức. Ô tìm chỉ lọc trong trang đang xem.
-2. Bấm một hàng để mở bản duyệt. Bạn thấy nội dung đã khóa của phiên bản:
-   - **Mục tiêu học tập** và **Hướng dẫn cho người học**;
-   - **Tiêu chí chấm điểm**: ngưỡng đạt, từng tiêu chí, điều kiện, trọng số và tiêu chí nào bắt buộc;
-   - **Nội dung kịch bản**: tóm tắt theo từng phần, mở từng mục để xem dữ liệu gốc (chỉ đọc);
-   - Thông tin bản duyệt: người gửi, thời điểm gửi, và mã nội dung dành cho bộ phận hỗ trợ.
-3. Nếu thấy nhãn "Chưa đủ điều kiện kỹ thuật": bạn vẫn duyệt được nội dung, nhưng phiên bản chưa phát hành được cho tới khi tổ chức hoàn tất phần kỹ thuật.
-4. Quyết định:
-   - **Duyệt nội dung**: bạn duyệt đúng nội dung và tiêu chí chấm đang xem.
-   - **Từ chối**: nhập lý do từ 1 đến 4 000 ký tự. Tổ chức đọc được lý do này.
-5. Xác nhận trong hộp thoại. Trang báo "Đã duyệt nội dung" hoặc "Đã từ chối phiên bản".
+1. Mở **Theo dõi thẩm định**. Trang có hai thẻ: **Tình huống** và **Hạ tầng PCCC**.
+2. Ba ô số liệu cho biết số mục **Chờ thẩm định**, **Đạt thẩm định** và **Chưa đạt** của thẻ đang mở.
+3. Lọc theo trạng thái, Chuyên viên hoặc tổ chức. Ô tìm chỉ lọc trong trang đang xem.
+4. Bấm một hàng để xem nội dung đã khóa. Nội dung chỉ đọc.
 
-Cần nhớ:
+### 2.3. Gán lại người thẩm định
 
-- **Quyết định không đổi được.** Từ chối là quyết định cuối cùng của phiên bản đó; tổ chức phải sửa bản nháp, tạo phiên bản mới và gửi duyệt lại. Nội dung đã duyệt mà thay đổi thì cũng phải qua phiên bản mới.
-- Nếu mạng chập chờn khi bạn bấm, trang báo "Chưa xác nhận được quyết định". Bấm **Thử lại** là an toàn: quyết định không bị ghi hai lần.
-- Nếu trang báo bản này "không còn ở trạng thái chờ duyệt", đã có quyết định trước đó (ví dụ từ một quản trị khác); trang tự tải lại trạng thái đúng.
+Dùng khi Chuyên viên đang giữ mục không xử lý được, ví dụ nghỉ phép.
+
+1. Ở mục đang chờ, mở menu cuối hàng rồi chọn **Gán lại**.
+2. Chọn Chuyên viên PCCC khác và ghi lý do.
+3. Bấm **Gán lại**. Lý do được ghi vào nhật ký hệ thống.
+
+Mục đã có kết quả thì không gán lại được. Phiên bản chưa đạt phải được tổ chức sửa, tạo phiên bản mới và gửi thẩm định lại. Hướng dẫn từng nút xem [hướng dẫn thao tác theo vai trò](huong-dan-thao-tac-theo-vai-tro.md), mục 4.4.
 
 ## 3. Phiên bản runtime
 

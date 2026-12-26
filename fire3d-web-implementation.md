@@ -8,7 +8,7 @@ Cập nhật 2026-09-16. Đây là báo cáo prototype, không phải biên bả
 
 ## Khác biệt với yêu cầu đồng bộ ngày 03/10/2026
 
-Báo cáo này giữ nguyên bằng chứng prototype đã chạy. Thiết kế mới tách thư viện hỗ trợ Organization (template tùy chọn, tiêu chí mẫu, thiết bị) khỏi Learn/blog công khai; bổ sung Admin duyệt mọi phiên bản kịch bản, Building public/private dùng mã tham gia, đánh giá đạt/chưa đạt không prerequisite và thi lại không giới hạn. Gói từng Building 6/12 tháng gồm hạn mức người và quota AI; hết suất nâng cấp gói, hết quota mua thêm trả trước. Các năng lực này cần triển khai/tích hợp, chưa được chứng minh bởi FE demo.
+Báo cáo này giữ nguyên bằng chứng prototype đã chạy. Thiết kế mới tách thư viện hỗ trợ Organization (template tùy chọn, tiêu chí mẫu, thiết bị) khỏi Learn/blog công khai; bổ sung bước xem xét mọi phiên bản kịch bản trước phát hành (nay do Chuyên viên PCCC thẩm định), Building public/private dùng mã tham gia, đánh giá đạt/chưa đạt không prerequisite và thi lại không giới hạn. Gói từng Building 6/12 tháng gồm hạn mức người và quota AI; hết suất nâng cấp gói, hết quota mua thêm trả trước. Các năng lực này cần triển khai/tích hợp, chưa được chứng minh bởi FE demo.
 
 Learn tiếp tục đọc công khai, auth cho bookmark/hỏi AI, Admin biên tập theo lifecycle hiện có; chưa tuyên bố CMS/embed/index production đã hoàn tất. SQL design v7, ERD và Word đã đồng bộ contract nghiệp vụ; code/API vẫn chưa là bằng chứng triển khai. [Requirements](fire_evacuation_requirements.md) là nguồn yêu cầu; [UX](fire3d-web-ux-design.md) mô tả trải nghiệm đích.
 
@@ -39,7 +39,7 @@ FE #123 (bộ component v2) và #124 (console v2) code theo Figma `bmEp9L3tQSjxT
 
 - Mọi form mở trong modal; bản ghi mở trong drawer; trường có danh sách cố định dùng combobox tìm được không dấu. Danh sách là DataTable: bấm hàng để mở, menu "···", dưới 640px chuyển sang dạng thẻ.
 - Organization: chi tiết công trình có 5 tab (Hành trình, IFC, Kịch bản, Truy cập, Dịch vụ); một lối vào "Tải IFC"; bong bóng Trợ lý AI ở mọi trang; tìm nhanh ⌘K; tour spotlight thay cho checklist bắt đầu.
-- PlatformAdmin: tổng quan dạng ô số và biểu đồ; duyệt kịch bản trong drawer; tài khoản, tổ chức, Learn, thư viện, AI, thương mại và hỗ trợ cùng một mẫu bảng + drawer.
+- PlatformAdmin: tổng quan dạng ô số và biểu đồ; theo dõi thẩm định và xem nội dung kịch bản trong drawer; tài khoản, tổ chức, Learn, thư viện, AI, thương mại và hỗ trợ cùng một mẫu bảng + drawer.
 - Chỉ hiện trường và hành động mà API BE có. Cố ý chưa làm vì BE chưa trả dữ liệu: chênh lệch theo kỳ, histogram thời lượng, tìm trong lịch sử AI, tỉnh/huyện ở hồ sơ tổ chức.
 
 Bằng chứng: Playwright với mock route trên bản build production (995 test đạt; các lỗi còn lại đã có trước trên develop). Đây không phải nghiệm thu với BE, dữ liệu hoặc thiết bị thật.
