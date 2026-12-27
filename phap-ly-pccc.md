@@ -92,6 +92,9 @@ Báo cáo kết quả thực hiện công tác PCCC, gửi cơ quan quản lý t
 5. **Đầu ra có giá trị là nhật ký luyện tập.** Cơ sở phải thể hiện kết quả thực tập trong báo cáo PC04. FET3D xuất số liệu luyện tập theo từng tình huống để cơ sở tham khảo khi viết mục 1 của báo cáo, luôn kèm dòng: "Số liệu luyện tập trên mô phỏng, mang tính hỗ trợ, không thay buổi thực tập phương án."
 6. **Phạm vi:** chỉ tình huống cháy (mục IV.1). Tình huống tai nạn, sự cố (IV.2) và phương án của cơ quan Công an (PC08) nằm ngoài phạm vi.
 7. **Loại công trình trong phạm vi:** nhà chung cư và trường học từ tiểu học trở lên. Nhà trẻ, mẫu giáo, mầm non nằm ngoài phạm vi: trẻ nhỏ không tự thao tác trong game và không tự thoát nạn, nên hệ thống không nhận loại công trình này.
+   - **Chung cư có công năng khác:** FET3D hỗ trợ chung cư dùng để ở. Chưa hỗ trợ chung cư có trung tâm thương mại, siêu thị, chợ, hoặc có nhà trẻ từ 50 cháu hay từ 500 m². Cửa hàng và nhà trẻ nhỏ ở tầng dưới không làm công trình ra ngoài phạm vi, nhưng không nằm trong bài luyện: bài luyện dành cho cư dân, bảo vệ và ban quản lý.
+   - **Nguồn của ranh giới:** 50 cháu hoặc 500 m² là mức mà riêng nhà trẻ đã tới Nhóm 2 (mục 2 Phụ lục II). Lấy mức này làm ranh giới là lựa chọn của nhóm; nhóm chưa tìm thấy quy định riêng cho chung cư có nhà trẻ bên trong, cần hỏi thêm chuyên gia PCCC.
+   - **Cách kiểm soát:** form khai công trình ghi rõ phạm vi, hệ thống **không** tự phát hiện. Chuyên viên PCCC thấy công trình ngoài phạm vi thì chọn Chưa đạt và ghi lý do.
 8. **Tuổi người luyện tập:** học viên tự dùng tài khoản phải từ đủ 13 tuổi; dưới 16 tuổi cần cha mẹ hoặc người giám hộ đồng ý. Trường tiểu học vẫn dùng được FET3D, nhưng người luyện là giáo viên, bảo vệ và nhân viên. Quy tắc này khớp với [chính sách quyền riêng tư](https://fet3d.io.vn/privacy) mục 8. Hệ thống **chưa** tự kiểm tra tuổi hoặc lưu sự đồng ý của cha mẹ; tổ chức chịu trách nhiệm chọn người tham gia.
 
 ## 4. Ánh xạ Mẫu PC06 vào FET3D
