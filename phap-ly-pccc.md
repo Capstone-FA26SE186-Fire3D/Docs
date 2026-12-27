@@ -6,10 +6,11 @@
 
 | Văn bản | Dùng để | Mức đối chiếu |
 | --- | --- | --- |
-| Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ số 55/2024/QH15 | Luật gốc | Chỉ dẫn chiếu tên; chưa trích điều khoản. |
+| Luật Phòng cháy, chữa cháy và cứu nạn, cứu hộ số 55/2024/QH15 | Luật gốc: khái niệm cơ sở, trách nhiệm người đứng đầu cơ sở | Đã đọc khoản 7, 8 Điều 2, khoản 3 Điều 8 và Điều 10 ngày 26/12/2026 trên [trang luật](https://hethongphapluat.com/law-no-55-2024-qh15-dated-november-29-2024-on-fire-and-rescue/dieu-10) ngoài Công báo; chưa đối chiếu bản Công báo. |
+| Luật số 42/2026/QH16, hiệu lực 01/3/2027 | Sửa Luật 55/2024 | Đã đọc ngày 26/12/2026 trên [trang luật](https://luatnguyen.vn/van-ban-phap-luat/luat-so-42-2026-qh16-cua-quoc-hoi-luat-sua-doi-bo-sung-mot-so-dieu-cua-luat-quan-ly-su-dung-vu-khi-vat-lieu-no-va-cong-cu-ho-tro-luat-phong-chay-chua-chay-va-cuu-nan-cuu-ho-5401.html) ngoài Công báo: không sửa các điều khoản ở dòng trên. Phải kiểm tra lại nghị định hướng dẫn khi luật có hiệu lực. |
 | Nghị định 105/2025/NĐ-CP ngày 15/5/2025, hiệu lực 01/7/2025 | Điều 4, 15, 16; Phụ lục I, II; Phụ lục VIII (Mẫu PC04, PC06) | **Đã đọc bản gốc** trên Công báo số 717+718 và 719+720 ngày 31/5/2025 (congbao.chinhphu.vn), ngày 23/11/2026. |
 | [Nghị định 347/2026/NĐ-CP](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/9/347_2026_nd-cp_08092026_7-signed.signed.pdf) ngày 08/9/2026 | Sửa đổi nhiều nghị định, có Nghị định 105/2025 về PCCC | Đối chiếu lại bản ký ngày 18/12/2026: nhận định cũ “không liên quan PCCC” là sai. Chương II sửa Nghị định 105; Điều 31 khoản 3 thay Mẫu PC01. Không dùng bản PC01 cũ làm mẫu hiện hành. |
-| QCVN 06:2022/BXD và Sửa đổi 1:2023 (an toàn cháy cho nhà và công trình) | Lối thoát nạn | Chỉ dẫn chiếu tên; chưa đối chiếu. |
+| QCVN 06:2022/BXD, [văn bản hợp nhất 92/2026](https://datafiles.chinhphu.vn/cpp/files/vbpq/2026/10/92-vbhn-bxd.signed.pdf) (an toàn cháy cho nhà và công trình) | Cách đếm số tầng; nhà chung cư hỗn hợp; lối thoát nạn | Đã đọc bản ký mục 1.4.40, 1.4.41 và 1.4.50 ngày 26/12/2026. Yêu cầu về lối thoát nạn **chưa đối chiếu**. |
 | TCVN 3890 (trang bị phương tiện PCCC) | Loại và số lượng thiết bị theo loại nhà | Chỉ dẫn chiếu tên; chưa đối chiếu. |
 
 Quy tắc viết báo cáo: mỗi trích dẫn pháp lý ghi số điều, khoản và số Công báo. Nội dung chưa đối chiếu bản gốc phải ghi rõ là chưa đối chiếu.
@@ -17,6 +18,11 @@ Quy tắc viết báo cáo: mỗi trích dẫn pháp lý ghi số điều, kho�
 **Giới hạn đối chiếu Review 3:** Điều 31 của bản ký trên thay Phụ lục III, IV, Mẫu PC01, PC11, PC12 và bổ sung PC24; không nêu thay PC06 hoặc PC08. Điều 41 quy định hiệu lực chung từ 15/9/2026, có ngoại lệ riêng. Việc này không xác nhận toàn bộ tài liệu bên dưới đã được hợp nhất pháp luật. Các ngưỡng trong code vẫn cần kiểm tra độc lập; không tự đổi thuật toán theo ghi chú cũ. Nguồn gốc của Nghị định 105: [Cổng văn bản Chính phủ](https://vanban.chinhphu.vn/?classid=1&docid=213702&pageid=27160).
 
 ## 2. Nội dung đã đối chiếu của Nghị định 105/2025/NĐ-CP
+
+### Cơ sở nào phải có phương án PC06
+
+- Khoản 7 Điều 2 Luật 55/2024/QH15 gọi nhà, công trình thuộc danh mục của Chính phủ (Phụ lục I Nghị định 105) là cơ sở. Khoản 3 Điều 8 và khoản 1 Điều 10 giao người đứng đầu mọi cơ sở xây dựng và tổ chức thực tập phương án.
+- Nhà chung cư và trường học thuộc Phụ lục I ở **mọi quy mô**. Vì vậy công trình không thuộc Nhóm 1 hoặc Nhóm 2 của Phụ lục II vẫn **phải** có phương án theo Mẫu PC06. Nhóm 1 và Nhóm 2 chỉ thêm phương án PC08 của cơ quan Công an và tần suất kiểm tra khác.
 
 ### Điều 4. Hồ sơ về PCCC của cơ sở
 
@@ -86,6 +92,10 @@ Báo cáo kết quả thực hiện công tác PCCC, gửi cơ quan quản lý t
 5. **Đầu ra có giá trị là nhật ký luyện tập.** Cơ sở phải thể hiện kết quả thực tập trong báo cáo PC04. FET3D xuất số liệu luyện tập theo từng tình huống để cơ sở tham khảo khi viết mục 1 của báo cáo, luôn kèm dòng: "Số liệu luyện tập trên mô phỏng, mang tính hỗ trợ, không thay buổi thực tập phương án."
 6. **Phạm vi:** chỉ tình huống cháy (mục IV.1). Tình huống tai nạn, sự cố (IV.2) và phương án của cơ quan Công an (PC08) nằm ngoài phạm vi.
 7. **Loại công trình trong phạm vi:** nhà chung cư và trường học từ tiểu học trở lên. Nhà trẻ, mẫu giáo, mầm non nằm ngoài phạm vi: trẻ nhỏ không tự thao tác trong game và không tự thoát nạn, nên hệ thống không nhận loại công trình này.
+   - **Chung cư có công năng khác:** FET3D hỗ trợ chung cư dùng để ở. Chưa hỗ trợ chung cư có trung tâm thương mại, siêu thị, chợ, hoặc có nhà trẻ từ 50 cháu hay từ 500 m². Cửa hàng và nhà trẻ nhỏ ở tầng dưới không làm công trình ra ngoài phạm vi, nhưng không nằm trong bài luyện: bài luyện dành cho cư dân, bảo vệ và ban quản lý.
+   - **Nguồn của ranh giới:** 50 cháu hoặc 500 m² là mức mà riêng nhà trẻ đã tới Nhóm 2 (mục 2 Phụ lục II). Lấy mức này làm ranh giới là lựa chọn của nhóm; nhóm chưa tìm thấy quy định riêng cho chung cư có nhà trẻ bên trong, cần hỏi thêm chuyên gia PCCC.
+   - **Cách kiểm soát:** form khai công trình ghi rõ phạm vi, hệ thống **không** tự phát hiện. Chuyên viên PCCC thấy công trình ngoài phạm vi thì chọn Chưa đạt và ghi lý do.
+8. **Tuổi người luyện tập:** học viên tự dùng tài khoản phải từ đủ 13 tuổi; dưới 16 tuổi cần cha mẹ hoặc người giám hộ đồng ý. Trường tiểu học vẫn dùng được FET3D, nhưng người luyện là giáo viên, bảo vệ và nhân viên. Quy tắc này khớp với [chính sách quyền riêng tư](https://fet3d.io.vn/privacy) mục 8. Hệ thống **chưa** tự kiểm tra tuổi hoặc lưu sự đồng ý của cha mẹ; tổ chức chịu trách nhiệm chọn người tham gia.
 
 ## 4. Ánh xạ Mẫu PC06 vào FET3D
 
@@ -108,9 +118,9 @@ Mẫu PC06 là một mẫu chung; khác nhau ở nội dung điền và ngưỡn
 | Mục III phải điền | b) công năng để ở | đ) nơi làm việc, học tập |
 | Nhóm nguy cơ (Phụ lục II) | Theo số tầng và diện tích sàn, bảng ở mục 2 | Theo số tầng và diện tích sàn, bảng ở mục 2 |
 | Tình huống ngoài giờ điển hình | Ban đêm, cư dân đang ngủ | Ngoài giờ học, chỉ còn bảo vệ |
-| Đối tượng luyện tập | Cư dân (thoát nạn); bảo vệ, ban quản lý (thông tin liên lạc, hướng dẫn thoát nạn, chữa cháy ban đầu) | Học sinh (thoát nạn theo hướng dẫn); giáo viên (hướng dẫn thoát nạn, kiểm đếm); bảo vệ, nhân viên (thông tin liên lạc, chữa cháy ban đầu) |
+| Đối tượng luyện tập | Cư dân (thoát nạn); bảo vệ, ban quản lý (thông tin liên lạc, hướng dẫn thoát nạn, chữa cháy ban đầu) | Học sinh từ đủ 13 tuổi (thoát nạn theo hướng dẫn); giáo viên (hướng dẫn thoát nạn, kiểm đếm); bảo vệ, nhân viên (thông tin liên lạc, chữa cháy ban đầu) |
 
-Hệ thống dùng loại công trình, số tầng và tổng diện tích sàn để xác định cơ sở thuộc Nhóm 1, Nhóm 2 hay dưới ngưỡng của Phụ lục II. Cơ sở thuộc Nhóm 1 hoặc 2 được nhắc rằng còn có phương án PC08 do cơ quan Công an lập, FET3D không bao phủ.
+Hệ thống dùng loại công trình, số tầng và tổng diện tích sàn để xác định cơ sở thuộc Nhóm 1, Nhóm 2 hay không thuộc hai nhóm này của Phụ lục II. Số tầng khai theo mục 1.4.50 QCVN 06: tính tầng trên mặt đất và tầng nửa hầm, không tính tầng hầm và tầng áp mái; Nghị định 105 không tự định nghĩa số tầng. Cơ sở thuộc Nhóm 1 hoặc 2 được nhắc rằng còn có phương án PC08 do cơ quan Công an lập, FET3D không bao phủ.
 
 Yêu cầu về loại, số lượng thiết bị và lối thoát nạn theo từng loại nhà (TCVN 3890, QCVN 06:2022/BXD) chưa được lập trình kiểm tra tự động. Phần này do Chuyên viên PCCC thẩm định.
 

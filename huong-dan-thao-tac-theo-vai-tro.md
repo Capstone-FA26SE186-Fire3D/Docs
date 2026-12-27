@@ -181,6 +181,7 @@ Trang đăng nhập không có liên kết quên mật khẩu. Trang `fet3d.io.v
 1. Bấm **Công trình** ở thanh bên trái.
 2. Bấm **+ Thêm công trình** ở bên phải tiêu đề. Hộp thoại **Tạo công trình** mở ra.
 3. Điền **Tên công trình**, chọn **Loại công trình** (**Chung cư** hoặc **Trường học**), điền **Số tầng**, **Tỉnh / Thành phố**, **Quận / Huyện**, **Địa chỉ**.
+   - Chọn **Chung cư** khi công trình dùng để ở. FET3D chưa hỗ trợ chung cư có trung tâm thương mại, siêu thị, chợ, hoặc có nhà trẻ từ 50 cháu hay từ 500 m². Cửa hàng và nhà trẻ nhỏ ở tầng dưới không nằm trong bài luyện.
 4. Mục **Thông tin cơ sở theo Mẫu PC06 (không bắt buộc)** có thể mở ra để điền người đứng đầu cơ sở, lực lượng PCCC tại chỗ và **Danh bạ khẩn cấp**.
 5. Bấm **Tạo công trình** ở chân hộp thoại. Web mở ngay công trình mới ở thẻ **IFC**.
 
@@ -394,6 +395,7 @@ Chưa có việc thì hiện **Chưa có mục nào giao cho bạn**.
 
 Lưu ý:
 
+- Công trình ngoài phạm vi (ví dụ chung cư có trung tâm thương mại, siêu thị, chợ hoặc nhà trẻ lớn) thì chọn **Chưa đạt** và ghi rõ lý do. Phạm vi đầy đủ ở [bước tạo công trình](#22-tạo-công-trình).
 - Kết quả không đổi được sau khi ghi. Muốn sửa, tổ chức phải tạo phiên bản mới và gửi lại.
 - Mục giao cho người khác chỉ xem được. Trang hiện **Mục này đang giao cho … Bạn chỉ xem được.** và không có nút quyết định.
 - Nếu người khác đã thẩm định trước, sẽ hiện **Kết quả của bạn chưa được ghi**.

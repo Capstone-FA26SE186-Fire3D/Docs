@@ -541,7 +541,7 @@ Bổ sung cho [workflows mục 4](fire-evacuation-training-workflows.md#4-workfl
 5. Lập **dòng thời gian sự kiện**: đầu báo kích hoạt hoặc bị vô hiệu, mất điện, cầu thang bị khói chặn.
 6. Đặt vật dụng rời và tình huống thử thách (bình hết, cửa thoát hiểm khóa, đồ có giá trị).
 7. Chọn mục tiêu và rubric; mỗi tiêu chí gắn với event ở mục 6.
-8. Validation tự động: còn route thoát, vật tới được, nguồn nước trong vùng đi được, thiết bị không xuyên tường; playtest; `ConfirmForTraining`; gửi PlatformAdmin duyệt.
+8. Validation tự động: còn route thoát, vật tới được, nguồn nước trong vùng đi được, thiết bị không xuyên tường; playtest; `ConfirmForTraining`; gửi Chuyên viên PCCC thẩm định.
 
 Editor chỉ thêm vật lên artifact; không sửa tường, cửa, sàn hay kích thước công trình.
 

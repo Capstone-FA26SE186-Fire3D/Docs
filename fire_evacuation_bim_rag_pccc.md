@@ -14,9 +14,9 @@ Mô-đun hỗ trợ người dùng và chuyên gia được ủy quyền **xem x
 
 ## 2. Hai nhóm người dùng và ranh giới quyền
 
-Trợ lý OrganizationUser hỗ trợ soạn/chỉnh bản nháp thuộc tenant mình, tìm template/tiêu chí/thiết bị phù hợp và giải thích BIM facts có nguồn. Draft được đưa vào ngữ cảnh yêu cầu có kiểm tra quyền; không mặc định index draft vào corpus chung. Người dùng chỉnh trong editor, gửi PlatformAdmin duyệt phiên bản/rubric trước publish; AI không tự mutate hoặc phát hành.
+Trợ lý OrganizationUser hỗ trợ soạn/chỉnh bản nháp thuộc tenant mình, tìm template/tiêu chí/thiết bị phù hợp và giải thích BIM facts có nguồn. Draft được đưa vào ngữ cảnh yêu cầu có kiểm tra quyền; không mặc định index draft vào corpus chung. Người dùng chỉnh trong editor, gửi Chuyên viên PCCC thẩm định phiên bản/rubric trước publish; AI không tự mutate hoặc phát hành.
 
-Trợ lý Trainee hỏi đáp kiến thức, giải thích Learn, mục tiêu/hướng dẫn của kịch bản đã được Admin duyệt và phát hành có quyền chơi, cùng kết quả cá nhân ngoài lượt đánh giá. Building public cần đăng nhập; private cần mã/quyền tham gia. QR không cấp quyền đọc kho nội bộ. Learn Published/Hidden với published_version_id hợp lệ và Common Approved giữ policy cũ; Draft/Unpublished/Deleted Learn bị loại. Draft scenario Organization không là nguồn cho Trainee. Hidden Learn không đọc công khai nhưng có thể làm nguồn RAG.
+Trợ lý Trainee hỏi đáp kiến thức, giải thích Learn, mục tiêu/hướng dẫn của kịch bản đã đạt thẩm định và phát hành có quyền chơi, cùng kết quả cá nhân ngoài lượt đánh giá. Building public cần đăng nhập; private cần mã/quyền tham gia. QR không cấp quyền đọc kho nội bộ. Learn Published/Hidden với published_version_id hợp lệ và Common Approved giữ policy cũ; Draft/Unpublished/Deleted Learn bị loại. Draft scenario Organization không là nguồn cho Trainee. Hidden Learn không đọc công khai nhưng có thể làm nguồn RAG.
 
 Hệ thống phải từ chối/chuyển chuyên gia các yêu cầu: xác nhận tòa nhà đạt chuẩn, tự động quyết định số lượng/vị trí lắp đặt cuối cùng, chỉ đường thoát khi có sự cố thật, hoặc tự bịa phòng/vị trí/thiết bị khi IFC thiếu facts. Khi không có nguồn phù hợp, phải nói rõ giới hạn thay vì trả lời có vẻ chắc chắn.
 
@@ -143,7 +143,7 @@ Kiểm thử gồm: unit test IFC provenance/quality flags; retrieval metadata f
 
 ## 9. Tích hợp FET3D
 
-Mô-đun đọc Building revision/facts thuộc organization và hỗ trợ authoring/research. Nó không cấp QR, mở Unity session, quyết định runtime route/scoring hoặc tự publish. AI draft chỉ là đầu vào cho editor; sau khi người dùng chỉnh, scenario version/rubric phải qua validation/readiness và PlatformAdmin duyệt nội dung trước publish release bất biến. RAG không phải công cụ chuyển IFC thành mô hình; IFC pipeline và Unity build worker xử lý artifact riêng.
+Mô-đun đọc Building revision/facts thuộc organization và hỗ trợ authoring/research. Nó không cấp QR, mở Unity session, quyết định runtime route/scoring hoặc tự publish. AI draft chỉ là đầu vào cho editor; sau khi người dùng chỉnh, scenario version/rubric phải qua validation/readiness và Chuyên viên PCCC thẩm định nội dung trước publish release bất biến. RAG không phải công cụ chuyển IFC thành mô hình; IFC pipeline và Unity build worker xử lý artifact riêng.
 
 ## 10. Contract AI–BE và recovery
 
@@ -157,7 +157,7 @@ IFC/Blender và Unity build không chạy trong request chat. Logical job giữ 
 
 ### 10.1. Bất biến request, policy và quota trả trước
 
-Quota AI đi kèm các Building cộng chung cho Organization; hết quota phải mua thêm và thanh toán trước khi tiếp tục dùng AI tính phí. Không tự cho dùng vượt quota rồi đối soát cuối kỳ. Trainee giữ quota ngày miễn phí riêng, không trừ quỹ Organization. Đơn vị/lượng quota, hiệu lực và xử lý quota còn dư chưa chốt. Reserve/settle và retry phải chống trừ/cấp quota trùng; timeout reconcile bằng request ID trước khi hoàn hoặc gọi lại.
+Quota AI đi kèm các Building cộng chung cho Organization; hết quota phải mua thêm và thanh toán trước khi tiếp tục dùng AI tính phí. Không tự cho dùng vượt quota rồi đối soát cuối kỳ. Trainee giữ quota ngày miễn phí riêng, không trừ quỹ Organization. Lượng quota và thời hạn do PlatformAdmin đặt trong báo giá; hết hạn thì hết, không cộng dồn sang kỳ sau ([quyết định 16/11/2026](fire_evacuation_project_overview.md#quyết-định-còn-mở-và-điều-kiện-chốt)). Reserve/settle và retry phải chống trừ/cấp quota trùng; timeout reconcile bằng request ID trước khi hoàn hoặc gọi lại.
 
 Request chỉ được tạo ở `Accepted` với identity, scope, input hash và policy version đã kiểm tra; không nhận sẵn result, citation, model hoặc usage để bỏ qua processing. Khi result đã terminal, replay cùng evidence là no-op, evidence khác là conflict. Policy version và giá snapshot không update lịch sử; policy mới phải tạo version mới.
 

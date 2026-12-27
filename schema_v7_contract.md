@@ -10,7 +10,7 @@
 | --- | --- |
 | Local identity | Registration follows form → OTP challenge → one-time proof → verified account → login. OTP, reset, device and email-job records are durable; normalized email is unique. |
 | Organization library | PlatformAdmin maintains versioned scenario templates, rubric samples and equipment metadata. It is private operational content, not public Learn content. |
-| Scenario review | An Organization author may draft a version. Submission freezes its reviewed content; a PlatformAdmin approval matching the content hash is required before a release can be published. |
+| Scenario review | An Organization author may draft a version. Submission freezes its reviewed content; an approval by the assigned FireSafetyExpert (PlatformAdmin before BE#211) matching the content hash is required before a release can be published. |
 | Building access | A Building is `Private` by default. A Trainee who verifies its current participation code gets an account-bound grant at the current access revision. Rotating/revoking the code or changing visibility invalidates prior grants. |
 | Training start | A session start rechecks access, published/approved scenario content, an active Building entitlement and learner-seat capacity. A started session pins the entitlement, review and rubric and may reconcile after later expiry or access loss. |
 | Commercial | Each Building line is 6 or 12 months and snapshots package, game service, learner limit, AI quota, price and terms. A quota-bearing line pins a tenant-valid quota policy, unit and validity that cover its grant interval before issue; committed service periods cannot overlap. Payment provisioning is idempotent, including a replay after expiry. Capacity upgrades do not retroactively recalculate seats. |
@@ -21,7 +21,7 @@
 ## Operational gates
 
 1. Author edits a new scenario version; submission stores the reviewed content hash.
-2. PlatformAdmin approves or rejects that exact hash. A material edit requires a new version/review.
+2. The assigned FireSafetyExpert approves or rejects that exact hash; PlatformAdmin only monitors and reassigns. A material edit requires a new version/review.
 3. Publish requires the matching approved review. The index worker may create/update the learner-safe RAG snapshot only then.
 4. A private Building code grants access to that Trainee account only. `access_revision` makes old grants ineffective after a security change.
 5. Prepare/list checks access. Start additionally pins the approved content and allocates a unique learner seat against the active entitlement.
