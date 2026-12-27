@@ -248,6 +248,7 @@ Lưu ý lệch với FR-ANALYTICS-01: yêu cầu ghi `Duration` theo `started_at
 - Cấp chứng nhận hoàn thành; phê duyệt, kiểm định hoặc kết luận tuân thủ PCCC.
 - Phê duyệt phương án Mẫu PC06 thay người đứng đầu cơ sở; thay buổi thực tập phương án theo Điều 16 Nghị định 105/2025/NĐ-CP.
 - Loại công trình ngoài nhà chung cư và trường học. Nhà trẻ, mẫu giáo, mầm non: trẻ nhỏ không tự thao tác trong game và không tự thoát nạn.
+- Chung cư có trung tâm thương mại, siêu thị, chợ, hoặc có nhà trẻ từ 50 cháu hay từ 500 m². Cửa hàng và nhà trẻ nhỏ ở tầng dưới của chung cư không nằm trong bài luyện. Căn cứ và cách kiểm soát ở [pháp lý PCCC](phap-ly-pccc.md#3-định-vị-fet3d-theo-các-căn-cứ-trên) mục 3.
 - Tình huống tai nạn, sự cố của PC06 mục IV.2; phương án của cơ quan Công an (Mẫu PC08).
 - AI tự lập kế hoạch PCCC; xuất bản nháp Mẫu PC06 dạng Word (hướng phát triển sau).
 - Kiểm tra tự động theo QCVN 06:2022/BXD và TCVN 3890.
