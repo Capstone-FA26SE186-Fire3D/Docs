@@ -2,7 +2,7 @@
 
 > Bắt đầu từ [0-Ke-hoach-ve.md](0-Ke-hoach-ve.md): danh sách hình cần vẽ, các bước và checklist.
 
-Sinh từ schema PostgreSQL thật trên production (Supabase Singapore, đối chiếu ngày 27/10/2026, 136 migration; đã bỏ trước bảng `revision_processing_logs` và 2 enum của nó, xóa ở đợt dọn dẹp cùng ngày), cộng phần thay đổi của các migration BE từ 23/11 đến 25/11/2026 (BE main `f589374`, 155 migration: hạ tầng PCCC, phiếu thông tin cơ sở PC06, vai trò Chuyên viên PCCC, hạn mức xử lý IFC; đã bỏ bảng `revision_style_selections`), lấy từ một database dựng tại máy bằng chính các migration đó. **Logical:** 65 thực thể, 4 quan hệ nhiều-nhiều. **Physical:** 114 bảng, 1335 cột, 258 khóa ngoại, 16 kiểu enum (chưa tính bảng hệ thống `__EFMigrationsHistory` của EF Core).
+Sinh từ schema PostgreSQL thật trên production (Supabase Singapore, đối chiếu ngày 27/10/2026, 136 migration; đã bỏ trước bảng `revision_processing_logs` và 2 enum của nó, xóa ở đợt dọn dẹp cùng ngày), cộng phần thay đổi của các migration BE từ 23/11 đến 25/11/2026 (BE main `f589374`, 155 migration: hạ tầng PCCC, phiếu thông tin cơ sở PC06, vai trò Chuyên viên PCCC, hạn mức xử lý IFC; đã bỏ bảng `revision_style_selections`), lấy từ một database dựng tại máy bằng chính các migration đó. Cập nhật 29/11/2026 theo BE main `f1c0790` (167 migration): thêm bốn bảng `expert_review_assignments`, `expert_review_rotation` (giao việc thẩm định xoay vòng, BE#242), `first_login_verifications`, `first_login_email_jobs` (xác minh email lần đăng nhập đầu của Chuyên viên PCCC, BE#235), cột `users.first_login_step` và bỏ ràng buộc cũ `users_check` (BE#237). **Phần này viết từ SQL của migration, chưa xuất lại từ database production.** **Logical:** 66 thực thể, 4 quan hệ nhiều-nhiều. **Physical:** 118 bảng, 1370 cột, 263 khóa ngoại, 16 kiểu enum (chưa tính bảng hệ thống `__EFMigrationsHistory` của EF Core).
 
 ## Mục lục
 
@@ -25,7 +25,7 @@ Sinh từ schema PostgreSQL thật trên production (Supabase Singapore, đối 
 
 ## Quy ước
 
-- Mỗi cột ghi `kiểu tên khóa "ghi chú"`. Khóa: `PK` khóa chính, `FK` khóa ngoại, `UK` UNIQUE một cột. Ghi chú `NULL` là cột cho phép NULL; cột không ghi là **NOT NULL**. `numeric` ghi độ chính xác trong ghi chú, ví dụ `"(14,2)"`.
+- Mỗi cột ghi `kiểu tên khóa "ghi chú"`. Khóa: `PK` khóa chính, `FK` khóa ngoại, `UK` UNIQUE một cột hoặc index UNIQUE vô điều kiện trên cột đó. Ghi chú `NULL` là cột cho phép NULL; cột không ghi là **NOT NULL**. `numeric` ghi độ chính xác trong ghi chú, ví dụ `"(14,2)"`.
 - Viết tắt kiểu: `timestamptz` = `timestamp with time zone`, `varchar(n)` = `character varying(n)`, `int` = `integer`, `bool` = `boolean`.
 - Nhãn trên đường nối là **cột khóa ngoại** ở bảng con. Bản số suy ra từ schema: khóa ngoại NULL được thì phía cha là `|o`; khóa ngoại trùng một UNIQUE thì phía con là `o|` (1:1).
 - Bảng thuộc nhóm khác chỉ vẽ cột khóa chính, ghi chú số nhóm. Ký hiệu bản số giải thích ở `1-Logical.md`.
@@ -63,6 +63,8 @@ erDiagram
   users ||--o{ auth_refresh_tokens : "user_id"
   users ||--o{ avatar_upload_intents : "user_id"
   users ||--o{ email_verification_tokens : "user_id"
+  users ||--o{ first_login_email_jobs : "user_id"
+  users ||--o| first_login_verifications : "user_id"
   users ||--o{ local_password_reset_tokens : "user_id"
   users ||--o{ user_devices : "user_id"
   users {
@@ -86,6 +88,7 @@ erDiagram
     timestamptz registration_expires_at "NULL"
     text avatar_storage_key "NULL"
     bigint profile_revision_no
+    text first_login_step "NULL"
   }
   organizations {
     uuid id PK
@@ -244,11 +247,40 @@ erDiagram
     int attempts
     timestamptz created_at
   }
+  first_login_verifications {
+    uuid user_id PK, FK
+    varchar(64) challenge_token_hash UK
+    timestamptz challenge_expires_at
+    varchar(64) otp_hash
+    int otp_version
+    timestamptz otp_expires_at
+    int failed_attempts
+    timestamptz last_sent_at
+    timestamptz send_window_started_at
+    int sends_in_window
+    timestamptz created_at
+    timestamptz updated_at
+  }
+  first_login_email_jobs {
+    uuid id PK
+    uuid user_id FK
+    int otp_version
+    text email
+    bytea otp_ciphertext
+    bytea otp_nonce
+    bytea otp_tag
+    text status
+    int attempts
+    timestamptz available_at
+    uuid lease_token "NULL"
+    timestamptz lease_until "NULL"
+    timestamptz created_at
+  }
 ```
-*14 bảng, 9 khóa ngoại.*
+*16 bảng, 11 khóa ngoại.*
 
 - **UNIQUE nhiều cột:** `user_devices(id, user_id)`; `user_devices(user_id, device_uuid)`
-- **Xóa dây chuyền:** `registration_otp_email_jobs` → `registration_email_challenges` ON DELETE CASCADE; `local_password_reset_tokens` → `users` ON DELETE CASCADE; `email_verification_tokens` → `users` ON DELETE CASCADE; `avatar_upload_intents` → `users` ON DELETE CASCADE
+- **Xóa dây chuyền:** `registration_otp_email_jobs` → `registration_email_challenges` ON DELETE CASCADE; `local_password_reset_tokens` → `users` ON DELETE CASCADE; `email_verification_tokens` → `users` ON DELETE CASCADE; `avatar_upload_intents` → `users` ON DELETE CASCADE; `first_login_verifications` → `users` ON DELETE CASCADE; `first_login_email_jobs` → `users` ON DELETE CASCADE
 
 ## B2. Công trình & quyền truy cập
 
@@ -738,6 +770,9 @@ erDiagram
   scenario_versions ||--o| scenario_content_reviews : "scenario_version_id"
   scenarios ||--o{ scenario_drafts : "scenario_id"
   scenarios ||--o{ scenario_versions : "scenario_id, building_id, organization_id"
+  users |o--o{ expert_review_assignments : "assigned_by"
+  users ||--o{ expert_review_assignments : "assignee_id"
+  users |o--o{ expert_review_rotation : "last_expert_id"
   users ||--o{ fire_infrastructures : "created_by"
   users |o--o{ fire_infrastructures : "decided_by"
   users |o--o{ fire_infrastructures : "submitted_by"
@@ -919,6 +954,19 @@ erDiagram
     timestamptz received_at
     varchar(64) rejection_code "NULL"
   }
+  expert_review_assignments {
+    text review_kind PK
+    uuid review_id PK
+    uuid assignee_id FK
+    timestamptz assigned_at
+    text source
+    uuid assigned_by FK "NULL"
+    text reason "NULL"
+  }
+  expert_review_rotation {
+    bool id PK
+    uuid last_expert_id FK "NULL"
+  }
   buildings {
     uuid id PK "nhóm 2"
   }
@@ -941,10 +989,10 @@ erDiagram
     uuid id PK "nhóm 3"
   }
 ```
-*11 bảng, 36 khóa ngoại, 7 bảng ở nhóm khác.*
+*13 bảng, 39 khóa ngoại, 7 bảng ở nhóm khác.*
 
-- **UNIQUE nhiều cột:** `fire_infrastructures(revision_id, version_number)`; `scenarios(id, building_id, organization_id)`; `scenario_versions(id, revision_id, organization_id)`; `scenario_versions(scenario_id, version_number)`; `playtest_events(playtest_id, sequence)`
-- **Xóa dây chuyền:** `scenario_drafts` → `buildings` ON DELETE CASCADE; `scenario_drafts` → `organizations` ON DELETE CASCADE; `scenario_drafts` → `revisions` ON DELETE CASCADE; `scenario_drafts` → `scenarios` ON DELETE CASCADE; `scenario_drafts` → `users` ON DELETE CASCADE; `playtest_sessions` → `buildings` ON DELETE CASCADE; `playtest_sessions` → `organizations` ON DELETE CASCADE; `playtest_sessions` → `revisions` ON DELETE CASCADE; `playtest_sessions` → `scenario_versions` ON DELETE CASCADE; `playtest_sessions` → `users` ON DELETE CASCADE
+- **UNIQUE nhiều cột:** `fire_infrastructures(revision_id, version_number)`; `scenarios(id, building_id, organization_id)`; `scenario_drafts(scenario_id, draft_number)`; `scenario_versions(id, revision_id, organization_id)`; `scenario_versions(scenario_id, version_number)`; `playtest_events(playtest_id, sequence)`
+- **Xóa dây chuyền:** `scenario_drafts` → `buildings` ON DELETE CASCADE; `scenario_drafts` → `organizations` ON DELETE CASCADE; `scenario_drafts` → `revisions` ON DELETE CASCADE; `scenario_drafts` → `scenarios` ON DELETE CASCADE; `scenario_drafts` → `users` ON DELETE CASCADE; `playtest_sessions` → `buildings` ON DELETE CASCADE; `playtest_sessions` → `organizations` ON DELETE CASCADE; `playtest_sessions` → `revisions` ON DELETE CASCADE; `playtest_sessions` → `scenario_versions` ON DELETE CASCADE; `playtest_sessions` → `users` ON DELETE CASCADE; `expert_review_rotation` → `users` ON DELETE SET NULL
 
 ## B6. Phát hành & bài huấn luyện
 
@@ -1451,8 +1499,8 @@ erDiagram
     timestamptz paid_at "NULL"
     timestamptz created_at
     timestamptz updated_at
-    varchar(255) idempotency_key
-    varchar(100) payment_link_id "NULL"
+    varchar(255) idempotency_key UK
+    varchar(100) payment_link_id UK "NULL"
   }
   payos_webhook_inbox {
     uuid id PK

@@ -5,7 +5,7 @@ Bạn cần vẽ hai bộ sơ đồ cho báo cáo:
 - **Logical:** 9 hình.
 - **Physical:** 12 hình, có thể thành 14 nếu tách hai nhóm lớn.
 
-Mọi nội dung (thực thể, cột, kiểu, khóa, bản số) đã lấy từ database thật trên production (Supabase Singapore, đối chiếu ngày 27/10/2026, 136 migration, đã tính đợt dọn dẹp cùng ngày, cộng phần thay đổi của các migration BE ngày 23–24/11/2026; xem mục 7). Việc của bạn là **vẽ cho đẹp và đúng**, không cần tự thiết kế lại.
+Các thực thể, cột, kiểu, khóa và bản số dựa trên snapshot production ngày 27/10/2026 và thay đổi đến BE main `f1c0790` ngày 29/11/2026. Xem mục 7 để biết phần đã đối chiếu với database và phần lấy từ migration.
 
 ## 1. Trong thư mục có gì
 
@@ -15,7 +15,7 @@ Mọi nội dung (thực thể, cột, kiểu, khóa, bản số) đã lấy t�
 | `1-Logical.md` | Đọc **trước**. Gồm ký hiệu bản số, logical khác physical ở đâu, 9 sơ đồ logical (A0–A8), từ điển thực thể, và các bảng không đưa vào logical. |
 | `2-Physical.md` | Quy ước physical, 16 kiểu enum, 12 sơ đồ physical (B1–B12), đủ cột, kiểu, PK/FK/UK, NULL. |
 | `dbml-theo-nhom/B01…B12.dbml` | Mỗi nhóm physical một file để dán vào dbdiagram.io. Bảng màu xám là bảng của nhóm khác, chỉ giữ cột khóa. |
-| `Fire3D-Physical.dbml` | Toàn bộ 114 bảng trong một file, đã chia sẵn 12 `TableGroup`. Dùng để tra cứu, **không** dùng để vẽ một hình duy nhất: 114 bảng trên một trang thì không đọc được. |
+| `Fire3D-Physical.dbml` | Toàn bộ 118 bảng trong một file, đã chia sẵn 12 `TableGroup`. Dùng để tra cứu, **không** dùng để vẽ một hình duy nhất: 118 bảng trên một trang thì không đọc được. |
 
 Mở file `.md` bằng VS Code (bấm `Ctrl+Shift+V` để xem sơ đồ) hoặc GitHub. Nếu không thấy hình, dán khối ` ```mermaid ` vào [mermaid.live](https://mermaid.live).
 
@@ -28,7 +28,7 @@ Mở file `.md` bằng VS Code (bấm `Ctrl+Shift+V` để xem sơ đồ) hoặc
 | L0 | Tổng quan trục nghiệp vụ, chỉ tên thực thể | `1-Logical.md` → A0 | 23 thực thể, 27 quan hệ |
 | L1 | Tổ chức, người dùng & công trình | A1 | 9 thực thể, 10 quan hệ |
 | L2 | Mô hình IFC & xử lý | A2 | 11 + 3 tham chiếu, 18 quan hệ |
-| L3 | Kịch bản & chơi thử | A3 | 8 + 4 tham chiếu, 16 quan hệ |
+| L3 | Kịch bản & chơi thử | A3 | 9 + 4 tham chiếu, 20 quan hệ |
 | L4 | Phát hành, huấn luyện & phiên học | A4 | 7 + 7 tham chiếu, 14 quan hệ |
 | L5 | Báo giá, thanh toán & dịch vụ | A5 | 14 + 3 tham chiếu, 26 quan hệ |
 | L6 | AI & kho tri thức | A6 | 4 + 3 tham chiếu, 7 quan hệ |
@@ -41,11 +41,11 @@ Mở file `.md` bằng VS Code (bấm `Ctrl+Shift+V` để xem sơ đồ) hoặc
 
 | Hình | Nhóm | File để dán | Độ lớn |
 |---|---|---|---|
-| P1 | Định danh & phiên đăng nhập | `B01-dinh-danh-phien-dang-nhap.dbml` | 14 bảng, 9 FK |
+| P1 | Định danh & phiên đăng nhập | `B01-dinh-danh-phien-dang-nhap.dbml` | 16 bảng, 11 FK |
 | P2 | Công trình & quyền truy cập | `B02-cong-trinh-quyen-truy-cap.dbml` | 6 bảng (+2 xám), 13 FK |
 | P3 | IFC & xử lý (worker) | `B03-ifc-xu-ly-worker.dbml` | 16 bảng (+4), 38 FK — **nên tách đôi** |
 | P4 | Outbox & giao job | `B04-outbox-giao-job-redis-http.dbml` | 7 bảng (+3), 8 FK |
-| P5 | Kịch bản & playtest | `B05-kich-ban-playtest.dbml` | 11 bảng (+7), 36 FK |
+| P5 | Kịch bản & playtest | `B05-kich-ban-playtest.dbml` | 13 bảng (+7), 39 FK |
 | P6 | Phát hành & bài huấn luyện | `B06-phat-hanh-bai-huan-luyen.dbml` | 4 bảng (+8), 14 FK |
 | P7 | Phiên học viên & chấm điểm | `B07-phien-hoc-vien-cham-diem.dbml` | 5 bảng (+6), 16 FK |
 | P8 | Báo giá, PayOS & dịch vụ | `B08-bao-gia-payos-dich-vu.dbml` | 19 bảng (+3), 62 FK — **nên tách đôi** |
@@ -63,7 +63,7 @@ Mở file `.md` bằng VS Code (bấm `Ctrl+Shift+V` để xem sơ đồ) hoặc
   - `revision_artifacts`
 - **P3b — Kiểm tra & duyệt:**
   - `validation_runs`, `revision_issues`, `bim_facts`, `annotation_sets`
-  - `revision_equipment_decisions`, `revision_style_selections`, `revision_reviews`
+  - `revision_equipment_decisions`, `revision_reviews`, `ifc_processing_policies`
 - **P8a — Bán hàng:**
   - `service_packages`, `service_package_discount_rules`, `billing_quota_policy_versions`
   - `quotations`, `quotation_building_items`, `quotation_topup_items`
@@ -137,12 +137,12 @@ Mỗi hình đặt tên dạng: *Hình x.y: ERD logical — Báo giá, thanh to�
 
 ## 5. Những điểm hay bị hỏi khi bảo vệ (nên nắm)
 
-- **Logical có 65 thực thể nhưng physical có 114 bảng?**
-  - Physical có thêm 40 bảng kỹ thuật: hàng đợi email, phiên tải file, outbox giao job, biên nhận chống gửi lặp, các bước giữ chỗ khi thanh toán. Danh sách nằm ở mục *Bảng không đưa vào logical*.
+- **Logical có 66 thực thể nhưng physical có 118 bảng?**
+  - Physical có thêm 43 bảng kỹ thuật: hàng đợi email, phiên tải file, outbox giao job, biên nhận chống gửi lặp, các bước giữ chỗ khi thanh toán. Danh sách nằm ở mục *Bảng không đưa vào logical*.
   - Physical cũng có thêm 4 bảng trung gian cho quan hệ nhiều-nhiều.
   - Ngoài ra, 4 thực thể logical được lưu thành 2–3 bảng mỗi cái (thêm 5 bảng), do tách quan hệ 1:1, ví dụ `Building` = `buildings` + `building_locations`.
 - **Vì sao nhiều khóa ngoại ghép có `organization_id`?** Để chính database chặn việc gắn dữ liệu của tổ chức này vào tổ chức khác. Ví dụ phiên bản kịch bản không thể trỏ tới công trình của tổ chức khác.
-- **Bảng thứ 115 ở đâu?** `__EFMigrationsHistory`, bảng của EF Core ghi các migration đã chạy. Đây không phải dữ liệu nghiệp vụ nên không vẽ.
+- **Bảng thứ 119 ở đâu?** `__EFMigrationsHistory`, bảng của EF Core ghi các migration đã chạy. Đây không phải dữ liệu nghiệp vụ nên không vẽ.
 
 ## 6. Checklist trước khi nộp
 
@@ -167,3 +167,5 @@ Số liệu trong thư mục này chốt theo production ngày 27/10/2026 (Supab
 Cập nhật 24/11/2026 theo BE main `3786664` (150 migration; Luồng 1 theo Mẫu PC06): thêm `fire_infrastructures` (hạ tầng PCCC theo phiên bản IFC, nhóm B5, thực thể `FireInfrastructure`) và `building_plan_documents` (tệp phương án PC06 đã ký, nhóm B2, thực thể `BuildingPlanDocument`); thêm cột phiếu thông tin cơ sở vào `buildings`, `infrastructure_id` vào `scenario_drafts` và `scenario_versions`, ba cột tham chiếu vào `organization_notifications`; enum `user_role_enum` thêm `FireSafetyExpert`. Phần này lấy từ một database dựng tại máy bằng các migration của BE, chưa đối chiếu lại với production; các bảng có từ trước vẫn theo bản đối chiếu 27/10/2026.
 
 Cập nhật 25/11/2026 theo BE main `f589374` (155 file migration): thêm `ifc_processing_policies` (hạn mức lượt xử lý IFC mỗi ngày, nhóm B3, thực thể `IfcProcessingPolicy` ở mục A1) và bỏ `revision_style_selections` (BE#194, kéo theo thực thể `StyleSelection`). Tổng số vẫn là 65 thực thể và 114 bảng. Đối tượng, giả định và trong giờ hoặc ngoài giờ của tình huống (BE#215) nằm trong JSON của bản nháp và phiên bản kịch bản, không thêm cột. Con số "150 migration" ở đoạn trên là số dòng trong bảng lịch sử của database dựng thử; đếm theo file trong mã nguồn BE lúc đó là 148. Nếu sau này có migration thêm hoặc xóa bảng, nhờ người giữ repo BE sinh lại thư mục. Script sinh file nằm trong `_sinh-lai/`. Không sửa tay các file `.md`/`.dbml`, vì lần sinh lại sẽ ghi đè.
+
+Cập nhật 29/11/2026 theo BE main `f1c0790` (167 migration): thêm `expert_review_assignments` (việc thẩm định được giao cho một Chuyên viên PCCC, nhóm B5, thực thể `ExpertReviewAssignment` ở mục A3), `expert_review_rotation` (một dòng giữ chuyên viên vừa nhận việc, nhóm B5, bảng kỹ thuật), `first_login_verifications` và `first_login_email_jobs` (xác minh email lần đăng nhập đầu, nhóm B1, bảng kỹ thuật), cột `users.first_login_step` (thuộc tính của `User`); bỏ ràng buộc cũ `users_check` và cập nhật `check_user_role_organization` cho phép `FireSafetyExpert`. Tổng nay là 66 thực thể và 118 bảng. **Phần này viết từ SQL của các migration BE, chưa xuất lại từ database production**; khi có quyền production, xuất lại `schema.json` theo `_sinh-lai/README.md` để đối chiếu.

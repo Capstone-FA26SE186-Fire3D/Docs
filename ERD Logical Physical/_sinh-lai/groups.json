@@ -13,7 +13,9 @@
   "email_verification_tokens",
   "email_verification_jobs",
   "avatar_upload_intents",
-  "avatar_object_cleanups"
+  "avatar_object_cleanups",
+  "first_login_verifications",
+  "first_login_email_jobs"
  ],
  "2. Công trình & quyền truy cập": [
   "buildings",
@@ -61,7 +63,9 @@
   "playtest_handoffs",
   "playtest_package_pins",
   "playtest_runtime_state",
-  "playtest_events"
+  "playtest_events",
+  "expert_review_assignments",
+  "expert_review_rotation"
  ],
  "6. Phát hành & bài huấn luyện": [
   "releases",

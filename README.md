@@ -19,7 +19,7 @@ Tài liệu đọc hiểu và kiểm chứng đợt mới: [Review 3 — số li
 | `fire-evacuation-training-workflows.md` | Luồng từ mô hình IFC đến package, QR, buổi tập huấn và dữ liệu kết quả. |
 | `fire-evacuation-training-technology.md` | Kiến trúc, pipeline IFC, runtime Android và các quyết định kỹ thuật. |
 | `fire_evacuation_schema.sql` | Thiết kế cơ sở dữ liệu. |
-| `ERD Logical Physical/` | **ERD hiện hành** cho báo cáo: logical (63 thực thể) và physical (112 bảng), sinh từ schema production ngày 27/10/2026 (136 migration). Bắt đầu từ `0-Ke-hoach-ve.md`. |
+| `ERD Logical Physical/` | **ERD hiện hành** cho báo cáo: logical (66 thực thể) và physical (118 bảng ứng dụng). Nguồn gồm snapshot production 27/10/2026 và các thay đổi đến BE `f1c0790` ngày 29/11/2026 (167 tệp migration trong source). Xem [kế hoạch vẽ ERD](ERD%20Logical%20Physical/0-Ke-hoach-ve.md) để biết phạm vi đối chiếu. |
 | `fire_evacuation_erd.md` | ERD thiết kế v7 (lịch sử). Còn các bảng đã bỏ khỏi production; vẽ báo cáo thì dùng `ERD Logical Physical/`. |
 | `3D-Fire-Evacuation-Training-IDEA2.docx` | Bản ý tưởng đã được bổ sung contract v7 ngày 03/10/2026; requirements vẫn là nguồn yêu cầu chi tiết. |
 | `schema_v7_contract.md` | Hợp đồng dữ liệu/gate v7 cho auth, review, private access, thương mại, quota AI, đánh giá và RAG. |
@@ -27,7 +27,7 @@ Tài liệu đọc hiểu và kiểm chứng đợt mới: [Review 3 — số li
 | `fire_evacuation_bim_rag_pccc.md` | Thiết kế RAG Python dùng BIM để tạo gợi ý PCCC cần chuyên gia thẩm tra. |
 | `fire3d-web-ux-design.md` | Đặc tả UX web, landing POV 3D, hai hướng nhu cầu, Learn, Góc học tập và ranh giới Android/Unity. |
 | `fire3d-web-implementation.md` | Prototype đã triển khai, khác biệt so với thiết kế đầu, lỗi, giải pháp và giới hạn kiểm chứng. |
-| `release-manifest.md` | Bản phát hành 16/11/2026: commit `main` của từng repo, runtime 2.5.0, bản Unity ghim trong Mobile, phiên bản app và máy chủ production. |
+| `release-manifest.md` | Danh mục ngày 30/11/2026, mã nguồn sáu repo, AAB 1003250 đã ký, runtime 2.5.0 và hai bài v4/v6 đã phát hành. |
 | `huong-dan-hoc-vien.md` | Hướng dẫn cho học viên: cài ứng dụng, đăng nhập, quét QR, tải bài, chơi và đọc kết quả. |
 | `huong-dan-quan-tri.md` | Hướng dẫn cho quản trị FET3D: theo dõi thẩm định, phiên bản runtime, thư viện mẫu và bài học. |
 | [`huong-dan-thao-tac-theo-vai-tro.md`](huong-dan-thao-tac-theo-vai-tro.md) | Hướng dẫn thao tác cho mọi vai trò (Khách, tổ chức, Chuyên viên PCCC, quản trị, học viên, trong game): màn hình nào, nút nào, ở góc nào; kèm luồng chuyển việc giữa các vai trò. Lấy theo mã nguồn ngày 29/11/2026. |
@@ -37,7 +37,7 @@ Tài liệu đọc hiểu và kiểm chứng đợt mới: [Review 3 — số li
 | `bien-ban-ban-giao.md` | Mẫu biên bản bàn giao bản cuối: nội dung bàn giao, tình trạng tiêu chí D5, phần ký. |
 | `ifc_ingestion_visual_interaction.md` | Spike 25 file IFC, hai công trình nghiệm thu, thiết bị thử và số đo trên máy, hướng dẫn xuất IFC, chọn Body, nhận diện thiết bị, thư viện vật liệu PBR, mã issue QA, catalog vật thể tương tác, luật tương tác theo ngữ cảnh và trách nhiệm từng worker/repo. |
 
-Requirements là nguồn yêu cầu sản phẩm; technology mô tả service/transaction boundary và contract kỹ thuật. SQL và ERD v7 là overlay/hợp đồng thiết kế cho các quyết định ngày 03/10/2026, không phải bằng chứng migration, API hay vận hành production; schema thật hiện hành nằm ở `ERD Logical Physical/`. `Mẫu report/` là tài sản mẫu độc lập và không thuộc phạm vi đồng bộ này.
+Requirements là nguồn yêu cầu sản phẩm; technology mô tả service/transaction boundary và contract kỹ thuật. SQL và ERD v7 là overlay/hợp đồng thiết kế cho các quyết định ngày 03/10/2026, không phải bằng chứng migration, API hay vận hành production; ERD dùng cho báo cáo nằm ở `ERD Logical Physical/`. Phần thay đổi ngày 29/11 đọc từ migration BE và đang chờ đối chiếu với database production. `Mẫu report/` là tài sản mẫu độc lập và không thuộc phạm vi đồng bộ này.
 
 **Thư viện hỗ trợ Organization** gồm template kịch bản tùy chọn, bộ tiêu chí chấm mẫu và danh mục thiết bị game đã được runtime hỗ trợ. PlatformAdmin duy trì các nội dung chuẩn; OrganizationUser dùng để soạn/cấu hình bài trong khu quản lý đã đăng nhập. Thư viện này tách khỏi **Learn công khai** trên web: bài viết, mẹo và video cho mọi người đọc không cần đăng nhập; lưu bài/hỏi AI cần đăng nhập. Learn giữ quy trình biên tập hiện tại và không có bước duyệt bài riêng. Mode Learn trong Unity là trải nghiệm làm quen không gian, không phải blog. IFC, mô hình và kịch bản riêng của Organization không tự được chia sẻ vào thư viện.
 
