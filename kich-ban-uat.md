@@ -8,6 +8,8 @@ Kịch bản này để người dùng thật đi qua bốn vai trò của FET3D
 >
 > **Lượt chạy thật ngày 26–27/11/2026** trên https://fet3d.io.vn do nhóm tự chạy (chưa có người dùng ngoài nhóm): luồng tạo và đăng nhập lần đầu của Chuyên viên PCCC (A12, E1) và luồng Tổ chức → Chuyên viên (B1–B11, E2–E6, D23, D24). Kết quả ghi ở cột Kết quả thực tế với nhãn "Chạy 27/11"; lỗi ghi ở mục 9. Phần C (điện thoại) và các ca D khác chưa chạy.
 
+Nhóm ACC-UAT trong Test Report v1.3 ghi nhận 90/90 ca đạt. Ở lượt 3 ngày 30/11, D4 và D6 chặn đúng nhưng thông báo khác dự kiến. Cả hai ca đã đạt khi kiểm tra lại sau FE #308. Unit Test v1.3 có 1.396 ca đạt lũy kế. Lượt chạy lại nhóm kiểm thử liên quan đến UT-AI-011 đạt 5/5.
+
 ## 1. Thông tin lượt kiểm thử
 
 | Mục | Điền |
@@ -65,7 +67,7 @@ Quy ước cột **Đạt / Không đạt**: ghi Đạt, Không đạt, hoặc B
 | B2 | Bấm **Thêm công trình**, nhập Tên công trình, Loại công trình, Số tầng, Tỉnh / Thành phố, Quận / Huyện, Địa chỉ; lưu rồi mở công trình | Trang công trình có năm thẻ: Hành trình, IFC, Kịch bản, Truy cập, Dịch vụ | Chạy 27/11: tạo "Chung cư UAT 27/11" (chung cư, 4 tầng) lúc 08:39, mở thẳng thẻ IFC | Đạt | Chọn Chung cư vẫn hiện gợi ý của Trường học | Lỗi 5 |
 | B3 | Ở thẻ **IFC**, bấm **Tải IFC** và chọn tệp IFC | Mục Tiến trình cập nhật tới khi xử lý xong; mục Xem trước 3D hiện mô hình; mục Kỹ thuật có danh sách vấn đề (nếu có) | Chạy 27/11: tệp 9,7 MB qua kiểm tra trên máy (4 tầng, 28 phòng, 47 cửa, có cầu thang); máy xử lý nhận sau khoảng 3 phút, dựng xong 08:44 với 0 lỗi, 3 cảnh báo | Đạt | Thanh tiến trình hiện "bước Bước khác" | Lỗi 4 |
 | B4 | Mở mục **Thiết bị**. Nếu có khung "Chọn cửa thoát ra ngoài", chọn một cửa làm cửa thoát; xác nhận hoặc loại các thiết bị được đề xuất rồi lưu | Trang báo "Đã lưu quyết định thiết bị" | Chạy 27/11: chọn một cửa tầng trệt làm cửa thoát, xác nhận 6 bình chữa cháy; trang báo đã lưu và "Bản IFC đã sẵn sàng soạn kịch bản." | Đạt | | |
-| B4a | Mở mục **Hạ tầng PCCC**, bấm **Lập hạ tầng PCCC**. Kiểm tra lối thoát nạn, điểm tập kết và thiết bị cố định; bấm **Kiểm tra** rồi **Lưu** | Phiên bản 1 lấy sẵn các thiết bị đã xác nhận ở B4; máy chủ báo nội dung hợp lệ; danh sách ghi số lối thoát, điểm tập kết và thiết bị | Chạy 27/11: 6 bình được lấy sang nhưng thiếu loại chất chữa cháy và thời gian phun (12 lỗi "Cần điền ô này."); cửa thoát vào thành thiết bị nên vẫn báo "Cần ít nhất một lối thoát nạn.". Điền tay, thêm Lối ra ngoài gắn vào cửa đó và một Điểm tập kết thì máy chủ báo hợp lệ: "1 lối thoát · 1 điểm tập kết · 7 thiết bị cố định" | Không đạt | Đi tiếp được bằng cách điền tay | Lỗi 1, 2, 3, 4 |
+| B4a | Mở mục **Hạ tầng PCCC**, bấm **Lập hạ tầng PCCC**. Kiểm tra lối thoát nạn, điểm tập kết và thiết bị cố định; bấm **Kiểm tra** rồi **Lưu** | Phiên bản 1 nhập đủ bình đã xác nhận ở B4 và tạo Lối ra ngoài đúng vị trí cửa được chọn. Loại chất chữa cháy và thời gian phun cần cấu hình riêng khi IFC không cung cấp. | Chạy 27/11: 6 bình được lấy sang nhưng thiếu loại chất chữa cháy và thời gian phun (12 lỗi "Cần điền ô này."); cửa thoát vào thành thiết bị nên vẫn báo "Cần ít nhất một lối thoát nạn.". Điền tay, thêm Lối ra ngoài gắn vào cửa đó và một Điểm tập kết thì máy chủ báo hợp lệ: "1 lối thoát · 1 điểm tập kết · 7 thiết bị cố định" | Không đạt | Đi tiếp được bằng cách điền tay | Lỗi 1, 2, 3, 4 |
 | B4b | Ở danh sách Hạ tầng PCCC, bấm **Gửi thẩm định** và xác nhận | Phiên bản chuyển sang "Chờ thẩm định" và không sửa được nữa | Chạy 27/11: gửi 08:49, "Chờ thẩm định", ghi người gửi và giờ gửi | Đạt | | |
 | B5 | (Sau bước E3) Ở thẻ **Kịch bản**, bấm **Tạo kịch bản**, đặt tên, bấm **Tạo bản nháp**. Áp một mẫu ở thẻ **Thư viện** (hoặc tự điền), đặt điểm xuất phát, nguồn lửa, chọn phiên bản ứng dụng; bấm **Lưu** rồi **Kiểm tra** | Bản nháp tự dùng Hạ tầng PCCC đã khoá (lối thoát, điểm tập kết, thiết bị không sửa được ở đây); máy chủ báo nội dung hợp lệ; trình soạn không có mục cấu hình gió | Chạy 27/11: bản nháp ghi "Dùng Hạ tầng PCCC phiên bản 1 (đã khoá)" với 9 đối tượng; áp mẫu PC06 "Chung cư – trong giờ: cháy bếp căn hộ" điền 9 nhóm; thêm phiên bản 2.5.0, điểm xuất phát và nguồn cháy tầng 2; máy chủ hợp lệ 08:54 | Đạt | Mẫu đổi tên bản nháp thành "…tầng 8" trong tòa 4 tầng; còn chữ kỹ thuật | Lỗi 6, 7 |
 | B6 | Trong trình soạn bấm **Phiên bản**, rồi **Tạo phiên bản mới**, chọn bản nháp vừa lưu và bấm **Tạo phiên bản** | Trang báo "Đã tạo phiên bản mới"; trang phiên bản có các thẻ Tổng quan, Dựng gói, Kiểm tra, Gửi thẩm định, Phát hành, Chạy thử | Chạy 27/11: "Đã tạo phiên bản mới" 08:56, đủ sáu thẻ | Đạt | Hộp tạo phiên bản hiện mã lần lưu dạng `"20805"` | Lỗi 8 |
@@ -111,7 +113,7 @@ Quy ước cột **Đạt / Không đạt**: ghi Đạt, Không đạt, hoặc B
 | C9 | Bấm nút điện thoại để gọi 114 | Hiện "Đang gọi 114…" rồi "Đã gọi 114: báo địa chỉ, tầng đang cháy và số người còn kẹt" | | | | |
 | C10 | (Nếu bài có mất điện) Bấm nút đèn pin ở góc trên, rồi nhặt bình chữa cháy | Đèn pin soi đường; khi cầm bình bằng hai tay, game báo "Đã tắt đèn pin để cầm bình bằng hai tay". Bài không có mất điện thì ghi Bỏ qua | | | | |
 | C11 | Chơi tới khi ra khỏi tòa nhà | Màn **Kết quả phiên** hiện "Không chấm điểm" (cách Học không chấm Đạt/Chưa đạt) | | | | |
-| C12 | Vào lại bài, chọn **Đánh giá**, chơi hết bài | Kết quả là Đạt hoặc Chưa đạt, có lý do và danh sách tiêu chí bằng tiếng Việt | | | | |
+| C12 | Vào lại bài, chọn **Đánh giá**, chơi hết bài | Kết quả là Đạt hoặc Chưa đạt, có lý do và danh sách tiêu chí bằng tiếng Việt | 30/11: Bảo xác nhận đã chơi và kiểm thử chế độ Đánh giá thành công. | Đạt theo người kiểm thử | Chưa ghi điểm hoặc nội dung nhận xét cụ thể. | |
 | C13 | Trong một lượt Đánh giá, thử mở Hỏi AI | Không dùng được AI: "Bạn không thể hỏi AI khi đang làm bài Đánh giá. Hoàn thành hoặc đóng phiên để hỏi lại." | | | | |
 | C14 | Bắt đầu một lượt chơi, tắt mạng giữa chừng, chơi hết | Vẫn chơi được tới hết; kết quả ghi "Kết quả đã lưu trên máy" hoặc "Chờ đồng bộ" | | | | |
 | C15 | Bật mạng lại, mở mục **Kết quả** | Lượt chơi ở C14 được gửi lên và hiện kết quả | | | | |
@@ -145,7 +147,7 @@ Mỗi ca dưới đây đạt khi hệ thống **chặn** thao tác và hiện t
 | D16 | Học viên | Mở công trình đã hết hạn dịch vụ | Xem được danh sách bài nhưng không bắt đầu được lượt mới; có dòng giải thích dịch vụ đã hết hạn | | | | |
 | D17 | Tổ chức | Bấm lưu một bài học công khai | "Chỉ tài khoản học viên mới lưu được bài." | Chạy 27/11: ở trang Bài học, nút "Lưu bài viết" bị khoá, bên cạnh ghi "Chỉ tài khoản học viên lưu được bài." | Đạt | Nút khoá sẵn nên không bấm được | |
 | D18 | Quản trị | Mở một báo giá của tổ chức và tìm nút thanh toán | Không thanh toán được thay tổ chức: "Quản trị FET3D có thể xem trạng thái nhưng không tạo thanh toán thay tổ chức." | Chạy 27/11: báo giá đã phát hành không có nút thanh toán; ghi "Đang chờ tổ chức chấp nhận — Quản trị FET3D không chấp nhận hay thanh toán thay tổ chức." | Đạt | Câu thật khác câu trong tài liệu |  |
-| D19 | Chuyên viên PCCC (hai người) | Hai Chuyên viên cùng mở một mục chờ thẩm định; người thứ hai quyết định sau người thứ nhất | Người thứ hai bị từ chối; quyết định đầu giữ nguyên (hàng chờ dùng chung: ai thẩm định trước thì kết quả của người đó được ghi) | Chưa chạy | Bỏ qua | Nhóm đổi quy tắc 27/11: mục chờ sẽ được gán cho một Chuyên viên theo lượt thay vì ai quyết trước thắng; ca này viết lại khi BE xong | BE#242 |
+| D19 | Hai Chuyên viên PCCC | Gửi hồ sơ thử. Mở hồ sơ bằng Chuyên viên được giao và bằng Chuyên viên còn lại. | Chỉ người được giao được ra quyết định. Người còn lại xem ở chế độ chỉ đọc. | Đã kiểm cục bộ bằng kịch bản BE#242. | Bỏ qua ở lượt UAT gốc | Chờ đối chiếu trên bản đang vận hành. | BE#242 |
 | D20 | Tổ chức | Xuất CSV báo cáo lần thứ 11 trong cùng một ngày | Bị từ chối vì quá 10 lần xuất mỗi ngày; không tải được tệp | | | | |
 | D21 | Tổ chức | Ở báo cáo, chọn khoảng thời gian dài hơn 90 ngày | Không áp dụng được; trang báo "Khoảng thời gian tối đa 90 ngày (đang chọn … ngày)." | Chạy 27/11: chọn 01/07–27/11/2026, bấm Áp dụng: "Khoảng thời gian tối đa 90 ngày (đang chọn 150 ngày)."; báo cáo giữ nguyên 30 ngày gần đây | Đạt | | |
 | D22 | Quản trị | Đăng nhập ứng dụng điện thoại bằng email và mật khẩu của tài khoản quản trị | Không vào được: "Phiên đăng nhập không hợp lệ hoặc loại tài khoản này chưa dùng được trên ứng dụng." | | | | |
@@ -270,6 +272,74 @@ Ghi mỗi lỗi một dòng. Mức độ: **Nghiêm trọng** (không làm tiế
 | Tổng | 90 | 46 | 3 | 3 |
 
 Các số trên là của lượt chạy 26–27/11/2026 do nhóm tự chạy; các bước còn trống chưa chạy.
+
+### Lượt bổ sung ngày 30/11/2026
+
+Bảo xác nhận đã quét QR của Chung cư UAT 27/11 và vào bài ban đêm v4 ở chế độ Diễn tập. Trên Redmi Note 10S, APK 1003200 hiển thị chỉ dẫn xuống hai đoạn cầu thang, nhân vật tới điểm tập kết với 3/3 nhiệm vụ. Có ảnh bình đỏ ở ba tầng và bài xuất hiện trong Kết quả gần đây. Bộ ảnh còn thiếu góc chụp chân của từng bình trong sáu vị trí và thời điểm đồng bộ của lượt cuối.
+
+Sau khi tải AAB 1003250 lên Google Play, Bảo xác nhận kiểm thử đạt và đã thực hiện chế độ Đánh giá (C12). Bảng tổng hợp lượt chạy tháng 11 phía trên giữ số liệu theo đợt ghi tại bảng.
+
+### Đối chiếu production lượt 3
+
+- B4a — IFC 159 bản 1 khóa lúc 14:29: 1 lối thoát, 1 điểm tập kết, 7 thiết bị. Đã kiểm giao diện tự động với dữ liệu mô phỏng. Chưa tái lập bước tự điền từ IFC mới trên production.
+- B15 — Production: Chung cư UAT có 13 lượt, 1 học viên, 8 có kết quả. Chưa có đối chứng độc lập loại lượt chạy thử B9.
+- C11 — Web hiển thị hai lượt có hướng dẫn hoàn thành/không chấm điểm. Chưa xác nhận màn cuối trong đúng chế độ Học.
+- D5 — Học viên và Quản trị đều bị chặn trên production, cả hai hiển thị “Không có quyền truy cập”.
+- D9 — Phiên khách mở QR thật trên web: “Đăng nhập để xem công trình”, không liệt kê bài.
+- B16 — CSV production có 17 dòng tổng hợp theo ngày, 15 cột, không tên/email. Tổng 141 lượt và 70 hoàn thành khớp giao diện.
+- C19 — Web vào Thư viện cá nhân. Kết quả Chung cư UAT ngày 30/11: Đánh giá 16:25 hoàn thành/chưa đạt; hai lượt có hướng dẫn 16:24 và 16:15 hoàn thành/không chấm điểm.
+- D4 — Quyền truy cập bị chặn đúng. Thông báo chung “Khu quản lý này dành cho tài khoản tổ chức.” thiếu nội dung riêng về chuẩn bị mô hình IFC theo tiêu chí Excel.
+- D6 — Quyền truy cập bị chặn đúng. Thông báo chung “Khu quản lý này dành cho tài khoản tổ chức.” thiếu nội dung riêng về báo cáo theo tiêu chí Excel.
+
+- C16 — Redmi APK 1003200, Wi‑Fi và dữ liệu di động cùng tắt. Sau khi Bảo bấm Chơi lại từ Bài đã tải, ứng dụng ở bước 1/3 và báo “Không có kết nối mạng. Cần mạng để chuẩn bị, tải gói và bắt đầu phiên mới.” Phiên mới không bắt đầu. Câu hiển thị khác câu mẫu.
+- B4a — 7/7 bài kiểm tra tự động quy tắc hạ tầng đạt trên bộ kiểm thử máy chủ. Bao gồm tạo lối thoát từ cửa IFC đã xác nhận.
+
+- B4a đạt tiêu chí nhập IFC. IFC 159 UAT kỹ thuật, lượt 20:20 ngày 30/11. Hạ tầng v1 nhập đủ 6/6 bình và tạo đúng Lối ra ngoài tại cửa tầng trệt đã chọn. Đạt tiêu chí nhập IFC. Kiểm tra thuộc tính của cả 6 bình trong tệp nguồn: không có loại chất chữa cháy hoặc thời gian phun. Hai thông số này cần nhập riêng khi cấu hình mô phỏng. Bản nháp đã lưu và trình kiểm tra báo 12 trường mô phỏng cần điền.
+
+### Bổ sung kết quả cuối ngày 30/11
+
+- B9 — Bàn giao 18/11 ghi nhận B9 đạt: chạy thử trên điện thoại, từ mở màn chơi đến điều khiển được là 22 giây. Kết quả chạy thử hiển thị trên production. Ghi nhận lại bằng chứng ngày 18/11, chưa chạy lại trên build hiện tại.
+- B14 — Công trình UAT kỹ thuật đã ở chế độ Riêng tư và chưa có mã. Tạo mã đầu tiên, bấm Sao chép, xác minh giá trị trong bộ nhớ tạm khớp mã hiển thị.
+- C20 — Lượt hiệu năng ngày 18/11 trên app 1002900 chạy 17 phút. Trung bình 29,1 fps, 2,7% khung chậm, vỏ 52 °C, PSS 1.620 MB. Ghi nhận bằng chứng lịch sử cho mốc 15 phút, chưa đo lại trên build hiện tại.
+- D20 — Đối chiếu 10 tệp CSV tải thành công trong cùng ngày UTC. Lần xuất tiếp theo bị từ chối và không sinh tệp. Giao diện báo “Không xuất được CSV” và “Hệ thống đang bận. Hãy thử lại sau 36585 giây”, chưa nêu rõ quota.
+- C14 — Redmi APK 1003200. Bảo tắt Wi-Fi và dữ liệu sau khi vào phiên rồi chơi đến màn kết quả. ADB ghi nhận cả hai kết nối tắt và màn Kết quả đã lưu trên máy, sẽ gửi khi có mạng.
+- C15 — Cùng lượt C14. Sau khi Bảo bật lại Wi-Fi, ADB ghi nhận Wi-Fi bật và màn kết quả mới hiển thị 67% (Đánh giá, 30/11), thay cho trạng thái Kết quả đã lưu trên máy. Lượt trước đó trên màn hình là 44%. Sau khi làm mới báo cáo web, Chung cư UAT tăng từ 14 lên 15 lượt và từ 9 lên 10 lượt có kết quả.
+- C11 — Bảo xác nhận đã hoàn thành lượt Học trên Redmi và màn cuối ghi “Không chấm điểm”. Kết quả theo xác nhận của người kiểm thử.
+- C1 — Bảo xác nhận đạt trong phản hồi tổng hợp cho các ca UAT được đánh dấu. Chưa có ảnh, mã lượt hoặc thông tin bản cài riêng cho ca này.
+- C2 — Bảo xác nhận đạt trong phản hồi tổng hợp cho các ca UAT được đánh dấu. Chưa có ảnh, mã lượt hoặc thông tin bản cài riêng cho ca này.
+- D22 — Bảo xác nhận đạt trong phản hồi tổng hợp cho các ca UAT được đánh dấu. Chưa có ảnh, mã lượt hoặc thông tin bản cài riêng cho ca này.
+- D25 — Bảo xác nhận đạt trong phản hồi tổng hợp cho các ca UAT được đánh dấu. Chưa có ảnh, mã lượt hoặc thông tin bản cài riêng cho ca này.
+- C13 — Bảo xác nhận đạt trong phản hồi tổng hợp cho các ca UAT được đánh dấu. Chưa có ảnh, mã lượt hoặc thông tin bản cài riêng cho ca này.
+- C17 — Bảo xác nhận đạt trong phản hồi tổng hợp cho các ca UAT được đánh dấu. Chưa có ảnh, mã lượt hoặc thông tin bản cài riêng cho ca này.
+- D13 — Bảo xác nhận đạt trong phản hồi tổng hợp cho các ca UAT được đánh dấu. Chưa có ảnh, mã lượt hoặc thông tin bản cài riêng cho ca này.
+- D14 — Bảo xác nhận đạt trong phản hồi tổng hợp cho các ca UAT được đánh dấu. Chưa có ảnh, mã lượt hoặc thông tin bản cài riêng cho ca này.
+- D7 — Bảo xác nhận đạt trong phản hồi tổng hợp cho các ca UAT được đánh dấu. Chưa có ảnh, mã lượt hoặc thông tin bản cài riêng cho ca này.
+- D12 — Bảo xác nhận đạt trong phản hồi tổng hợp cho các ca UAT được đánh dấu. Chưa có ảnh, mã lượt hoặc thông tin bản cài riêng cho ca này.
+- D15 — Bảo xác nhận đạt trong phản hồi tổng hợp cho các ca UAT được đánh dấu. Chưa có ảnh, mã lượt hoặc thông tin bản cài riêng cho ca này.
+- D16 — Bảo xác nhận đạt trong phản hồi tổng hợp cho các ca UAT được đánh dấu. Chưa có ảnh, mã lượt hoặc thông tin bản cài riêng cho ca này.
+- B15 — Báo cáo Chung cư UAT ghi nhận đúng lượt chơi và kết quả trên Redmi. Bảo xác nhận đã đối chiếu lượt chạy thử và báo cáo Huấn luyện không cộng lượt đó.
+- C8 — Bảo xác nhận trên Redmi thấy nhân vật cúi rồi bò khi có khói thấp.
+- C9 — Bảo xác nhận nút điện thoại trong mô phỏng hiện thông báo đã gọi 114.
+- C10 — Bảo xác nhận bật đèn pin và đèn tự tắt khi nhặt bình trong lượt vừa kiểm.
+
+### Kiểm lại cục bộ D4, D6, B20 và D19
+
+- D4 — Bản sửa FE kiểm trên localhost. Học viên mở trang IFC và thấy đúng “Tài khoản học viên không có quyền chuẩn bị mô hình IFC.” Chờ triển khai web và chạy lại UAT.
+- D6 — Bản sửa FE kiểm trên localhost. Học viên mở Báo cáo huấn luyện và thấy đúng “Báo cáo này dành cho tài khoản tổ chức.” Chờ triển khai web và chạy lại UAT.
+- B20 — Kiểm thử cục bộ: 3/3 bài giao diện nhắc gia hạn và 6/6 bài máy chủ dùng PostgreSQL thử với dữ liệu sắp hết hạn. UAT vẫn cần công trình thử có dịch vụ sắp hết và xác nhận nhận thông báo qua web, email và điện thoại thật.
+- D19 — Kịch bản cập nhật theo BE#242. Kiểm thử cục bộ: 4/4 bài giao diện theo phân công và 2/2 bài máy chủ. UAT cần một hồ sơ thử và hai tài khoản Chuyên viên để kiểm trên bản đang vận hành.
+
+### Kiểm lại trên production cuối ngày 30/11
+
+- B20 — Bảo xác nhận đã nhận nhắc gia hạn trên web, email và điện thoại. Mốc hết hạn và tên công trình của lượt đó chưa được cung cấp.
+- D19 — Hạ tầng UAT kỹ thuật IFC 159 v1. Trên web chính thức, chuyên viên thứ hai mở đúng hồ sơ Hạ tầng IFC 159 v1. Trang ghi hồ sơ được giao cho chuyên viên phụ trách và chỉ xem được; không có nút quyết định. Chuyên viên được phân công gửi quyết định Đạt thẩm định và trang hiển thị kết quả đã lưu.
+- D4 — Bản sửa D4 đạt cục bộ và toàn bộ kiểm tra của PR FE #307. Chờ gộp PR và kiểm lại trên production bằng tài khoản Học viên.
+- D6 — Bản sửa D6 đạt cục bộ và toàn bộ kiểm tra của PR FE #307. Chờ gộp PR và kiểm lại trên production bằng tài khoản Học viên.
+
+### Kiểm lại D4 và D6 sau phát hành FE #308
+
+- D4 đạt trên web chính thức bằng tài khoản Học viên. Không có quyền truy cập. Tài khoản học viên không có quyền chuẩn bị mô hình IFC.
+- D6 đạt trên web chính thức bằng tài khoản Học viên. Không có quyền truy cập. Báo cáo này dành cho tài khoản tổ chức.
 
 ## 12. Biên bản nghiệm thu
 

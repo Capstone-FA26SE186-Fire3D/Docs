@@ -235,6 +235,28 @@ Table playtest_events {
   }
 }
 
+Table expert_review_assignments {
+  "review_kind" text [not null, note: '''CHECK ((review_kind = ANY (ARRAY['Scenario'::text, 'Infrastructure'::text])))''']
+  "review_id" uuid [not null]
+  "assignee_id" uuid [not null]
+  "assigned_at" timestamptz [not null]
+  "source" text [not null, note: '''CHECK ((source = ANY (ARRAY['RoundRobin'::text, 'Reassigned'::text])))''']
+  "assigned_by" uuid
+  "reason" text [note: '''CHECK (((reason IS NULL) OR ((length(reason) >= 1) AND (length(reason) <= 500))))''']
+
+  indexes {
+    (review_kind, review_id) [pk]
+    (assignee_id) [name: 'expert_review_assignments_assignee']
+  }
+
+  Note: '''CHECK ((((source = 'RoundRobin'::text) AND (assigned_by IS NULL) AND (reason IS NULL)) OR ((source = 'Reassigned'::text) AND (assigned_by IS NOT NULL) AND (reason IS NOT NULL))))'''
+}
+
+Table expert_review_rotation {
+  "id" boolean [pk, default: true, note: '''CHECK (id)''']
+  "last_expert_id" uuid
+}
+
 Table buildings [headercolor: #9E9E9E, note: 'nhóm B2'] {
   "id" uuid [pk]
   "organization_id" uuid
@@ -302,3 +324,6 @@ Ref playtest_package_pins_playtest_id_fkey: playtest_package_pins.playtest_id > 
 Ref playtest_package_pins_validation_run_id_fkey: playtest_package_pins.validation_run_id > validation_runs.id [delete: no action]
 Ref playtest_runtime_state_playtest_id_fkey: playtest_runtime_state.playtest_id > playtest_sessions.id [delete: no action]
 Ref playtest_events_playtest_id_fkey: playtest_events.playtest_id > playtest_sessions.id [delete: no action]
+Ref expert_review_assignments_assigned_by_fkey: expert_review_assignments.assigned_by > users.id [delete: restrict]
+Ref expert_review_assignments_assignee_id_fkey: expert_review_assignments.assignee_id > users.id [delete: restrict]
+Ref expert_review_rotation_last_expert_id_fkey: expert_review_rotation.last_expert_id > users.id [delete: set null]

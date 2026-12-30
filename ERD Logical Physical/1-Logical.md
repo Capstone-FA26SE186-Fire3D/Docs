@@ -2,7 +2,7 @@
 
 > Bắt đầu từ [0-Ke-hoach-ve.md](0-Ke-hoach-ve.md): danh sách hình cần vẽ, các bước và checklist.
 
-Sinh từ schema PostgreSQL thật trên production (Supabase Singapore, đối chiếu ngày 27/10/2026, 136 migration; đã bỏ trước bảng `revision_processing_logs` và 2 enum của nó, xóa ở đợt dọn dẹp cùng ngày), cộng phần thay đổi của các migration BE từ 23/11 đến 25/11/2026 (BE main `f589374`, 155 migration: hạ tầng PCCC, phiếu thông tin cơ sở PC06, vai trò Chuyên viên PCCC, hạn mức xử lý IFC; đã bỏ bảng `revision_style_selections`), lấy từ một database dựng tại máy bằng chính các migration đó. **Logical:** 65 thực thể, 4 quan hệ nhiều-nhiều. **Physical:** 114 bảng, 1335 cột, 258 khóa ngoại, 16 kiểu enum (chưa tính bảng hệ thống `__EFMigrationsHistory` của EF Core).
+Sinh từ schema PostgreSQL thật trên production (Supabase Singapore, đối chiếu ngày 27/10/2026, 136 migration; đã bỏ trước bảng `revision_processing_logs` và 2 enum của nó, xóa ở đợt dọn dẹp cùng ngày), cộng phần thay đổi của các migration BE từ 23/11 đến 25/11/2026 (BE main `f589374`, 155 migration: hạ tầng PCCC, phiếu thông tin cơ sở PC06, vai trò Chuyên viên PCCC, hạn mức xử lý IFC; đã bỏ bảng `revision_style_selections`), lấy từ một database dựng tại máy bằng chính các migration đó. Cập nhật 29/11/2026 theo BE main `f1c0790` (167 migration): thêm bốn bảng `expert_review_assignments`, `expert_review_rotation` (giao việc thẩm định xoay vòng, BE#242), `first_login_verifications`, `first_login_email_jobs` (xác minh email lần đăng nhập đầu của Chuyên viên PCCC, BE#235), cột `users.first_login_step` và bỏ ràng buộc cũ `users_check` (BE#237). **Phần này viết từ SQL của migration, chưa xuất lại từ database production.** **Logical:** 66 thực thể, 4 quan hệ nhiều-nhiều. **Physical:** 118 bảng, 1370 cột, 263 khóa ngoại, 16 kiểu enum (chưa tính bảng hệ thống `__EFMigrationsHistory` của EF Core).
 
 ## Mục lục
 
@@ -37,7 +37,7 @@ Mọi sơ đồ dùng ký hiệu chân chim (crow's foot) của Mermaid:
 | | Logical (file này) | Physical (`2-Physical.md`) |
 |---|---|---|
 | Mục đích | Mô tả **nghiệp vụ**: có những đối tượng nào và chúng liên quan ra sao | Mô tả **cách lưu thật** trong PostgreSQL |
-| Phạm vi | 65 thực thể nghiệp vụ; bỏ các bảng kỹ thuật (hàng đợi, outbox, biên nhận, giữ chỗ...) | Đủ 114 bảng |
+| Phạm vi | 66 thực thể nghiệp vụ; bỏ các bảng kỹ thuật (hàng đợi, outbox, biên nhận, giữ chỗ...) | Đủ 118 bảng |
 | Tên | Thực thể dạng `PascalCase` (`ServiceEntitlement`) | Bảng dạng `snake_case` số nhiều (`service_entitlements`) |
 | Kiểu dữ liệu | Kiểu miền: `ID`, `String`, `Money`, `DateTime`, `Enum`, `Json`... | Kiểu PostgreSQL: `uuid`, `varchar(64)`, `numeric(14,2)`, `timestamptz`, enum riêng, `jsonb`, `vector` |
 | Nhiều – nhiều | Vẽ thẳng `}o--o{` | Tách thành bảng trung gian có khóa chính ghép (xem dưới) |
@@ -129,6 +129,7 @@ erDiagram
     String gender
     Url avatar
     DateTime email_verified_at
+    String first_login_step
     Bool is_active
     DateTime last_login_at
     DateTime created_at
@@ -380,6 +381,10 @@ erDiagram
   Scenario ||--o{ ScenarioVersion : "chốt thành"
   Revision ||--o{ ScenarioVersion : "làm nền cho"
   ScenarioVersion ||--o| ContentReview : "được thẩm định nội dung"
+  ContentReview ||--o| ExpertReviewAssignment : "được giao cho (review_kind Scenario)"
+  FireInfrastructure ||--o{ ExpertReviewAssignment : "được giao cho (review_kind Infrastructure)"
+  User ||--o{ ExpertReviewAssignment : "được giao thẩm định"
+  User |o--o{ ExpertReviewAssignment : "gán lại"
   ScenarioVersion ||--o{ PlaytestSession : "được chơi thử"
   ScenarioDraft |o--o{ PlaytestSession : "được chơi thử"
   ServiceEntitlement |o--o{ PlaytestSession : "trừ lượt chơi thử"
@@ -453,6 +458,15 @@ erDiagram
     DateTime submitted_at
     DateTime reviewed_at
   }
+  ExpertReviewAssignment {
+    String review_kind PK
+    ID review_id PK
+    ID assignee_id FK
+    ID assigned_by FK
+    Enum source
+    Text reason
+    DateTime assigned_at
+  }
   RuntimeVersion {
     ID id PK
     String runtime_version
@@ -495,7 +509,7 @@ erDiagram
     ID id PK "mục A1"
   }
 ```
-*8 thực thể, 16 quan hệ. Thực thể chỉ có `id`: `Building`, `Revision`, `ServiceEntitlement`, `User` (vẽ đầy đủ ở mục khác).*
+*9 thực thể, 20 quan hệ. Thực thể chỉ có `id`: `Building`, `Revision`, `ServiceEntitlement`, `User` (vẽ đầy đủ ở mục khác).*
 
 ## A4. Phát hành, huấn luyện & phiên học
 
@@ -1121,6 +1135,7 @@ Cột "Bảng physical" cho biết thực thể logical được lưu ở bảng
 | A3 | `ScenarioDraft` | Bản nháp kịch bản | `scenario_drafts` |
 | A3 | `ScenarioVersion` | Phiên bản kịch bản (bất biến) | `scenario_versions` |
 | A3 | `ContentReview` | Thẩm định nội dung kịch bản | `scenario_content_reviews` |
+| A3 | `ExpertReviewAssignment` | Việc thẩm định được giao cho một Chuyên viên PCCC (xoay vòng hoặc quản trị gán lại); review_id trỏ tới scenario_content_reviews hoặc fire_infrastructures theo review_kind, không có khóa ngoại | `expert_review_assignments` |
 | A3 | `RuntimeVersion` | Phiên bản app Unity được hỗ trợ | `runtime_compatibility_catalog` |
 | A3 | `PlaytestSession` | Phiên chơi thử của tổ chức | `playtest_sessions`<br>`playtest_runtime_state`<br>`playtest_package_pins` |
 | A3 | `PlaytestEvent` | Sự kiện trong phiên chơi thử | `playtest_events` |
@@ -1164,13 +1179,14 @@ Cột "Bảng physical" cho biết thực thể logical được lưu ở bảng
 
 ## Bảng không đưa vào logical
 
-40 bảng dưới đây có trong physical nhưng không phải đối tượng nghiệp vụ: chúng phục vụ chống gửi lặp, hàng đợi worker, hoặc các bước trung gian. Vẽ logical thì bỏ; vẽ physical thì có (`2-Physical.md`).
+43 bảng dưới đây có trong physical nhưng không phải đối tượng nghiệp vụ: chúng phục vụ chống gửi lặp, hàng đợi worker, hoặc các bước trung gian. Vẽ logical thì bỏ; vẽ physical thì có (`2-Physical.md`).
 
 | Loại | Bảng |
 |---|---|
-| Mã/OTP tạm thời và hàng đợi gửi email | `auth_google_onboarding_sessions`, `registration_email_challenges`, `registration_otp_email_jobs`, `local_password_reset_tokens`, `password_reset_email_jobs`, `email_verification_tokens`, `email_verification_jobs` |
+| Mã/OTP tạm thời và hàng đợi gửi email | `auth_google_onboarding_sessions`, `registration_email_challenges`, `registration_otp_email_jobs`, `local_password_reset_tokens`, `password_reset_email_jobs`, `email_verification_tokens`, `email_verification_jobs`, `first_login_verifications`, `first_login_email_jobs` |
 | Phiên tải file và dọn object trên S3 | `avatar_upload_intents`, `avatar_object_cleanups`, `ifc_upload_intents`, `ifc_upload_attempts`, `ifc_object_cleanup`, `learn_media_images`, `knowledge_source_files` |
 | Outbox, giao job qua Redis/HTTP, kết quả tạm của worker | `integration_outbox_events`, `integration_event_consumptions`, `processing_delivery_receipts`, `processing_stream_deliveries`, `processing_stream_state`, `processing_stream_rejections`, `processing_stream_retry_receipts`, `processing_candidate_outputs` |
 | Bước chuẩn bị trước khi vào phiên | `training_session_preparations`, `playtest_handoffs` |
+| Con trỏ xoay vòng giao việc thẩm định (một dòng) | `expert_review_rotation` |
 | Quy trình thanh toán nhiều bước (checkout, giữ chỗ, webhook, cấp quyền) | `billing_checkout_operations`, `billing_service_reservations`, `billing_upgrade_reservations`, `payos_webhook_inbox`, `payment_provisioning_records` |
 | Biên nhận chống gửi lặp (Idempotency-Key) | `ai_command_receipts`, `application_command_receipts`, `authoring_command_receipts`, `billing_command_receipts`, `content_command_receipts`, `learner_command_receipts`, `playtest_command_receipts`, `processing_command_receipts`, `readiness_command_receipts`, `release_command_receipts`, `support_command_receipts` |
