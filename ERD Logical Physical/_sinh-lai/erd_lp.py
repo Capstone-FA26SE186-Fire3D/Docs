@@ -21,8 +21,26 @@ PGROUPS = list(G.items()) + [('12. Biên nhận idempotency', RECEIPTS)]
 GROUP_OF = {t: gi for gi, (_, ts) in enumerate(PGROUPS) for t in ts}
 assert set(GROUP_OF) == set(TABLES), set(TABLES) ^ set(GROUP_OF)
 
+SIMPLE_IDX = re.compile(r'CREATE (UNIQUE )?INDEX (\S+) ON \S+ USING (\w+) \(([^()]*)\)$')
+
+
 def pk_cols(t): return next((k['cols'] for k in cons[t] if k['type'] == 'p'), [])
 def uniques(t): return [k['cols'] for k in cons[t] if k['type'] == 'u']
+
+
+def unconditional_uniques(t):
+    keys = {tuple(columns) for columns in uniques(t)}
+    known_columns = {column['c'] for column in cols[t]}
+    for index in idx[t]:
+        if index['uniq'] and not index['pk']:
+            match = SIMPLE_IDX.fullmatch(index['def'])
+            if match:
+                columns = tuple(part.strip().strip('"') for part in match[4].split(','))
+                if all(column in known_columns for column in columns):
+                    keys.add(columns)
+    return sorted(keys)
+
+
 def fks(t): return [k for k in cons[t] if k['type'] == 'f']
 def nullable(t, c): return not next(x for x in cols[t] if x['c'] == c)['nn']
 
@@ -34,7 +52,7 @@ def short_type(ty):
 # ---------------------------------------------------------------- physical mermaid
 def phys_entity(t, lines):
     pk = set(pk_cols(t)); fkc = {c for k in fks(t) for c in k['cols']}
-    uk = {u[0] for u in uniques(t) if len(u) == 1}
+    uk = {u[0] for u in unconditional_uniques(t) if len(u) == 1}
     lines.append(f'  {t} {{')
     for c in cols[t]:
         ty = short_type(c['type']); notes = []
@@ -47,7 +65,7 @@ def phys_entity(t, lines):
 
 def phys_rel(k):
     t, p = k['t'], k['ref']
-    exact_unique = any(set(u) == set(k['cols']) for u in uniques(t) + [pk_cols(t)])
+    exact_unique = any(set(u) == set(k['cols']) for u in unconditional_uniques(t) + [pk_cols(t)])
     child = 'o|' if exact_unique else 'o{'
     parent = '|o' if any(nullable(t, c) for c in k['cols']) else '||'
     return f'  {p} {parent}--{child} {t} : "{", ".join(k["cols"])}"'
@@ -72,7 +90,7 @@ def phys_diagram(gi):
 L = {}  # entity -> (vi name, physical tables, attrs)
 def E(name, vi, tables, attrs): L[name] = (vi, tables, attrs.split('; '))
 E('Organization', 'Tổ chức khách hàng', ['organizations'], 'ID id PK; String name; String slug UK; String address; Phone phone UK; Json metadata; Bool is_active; DateTime created_at; DateTime deleted_at')
-E('User', 'Người dùng', ['users'], 'ID id PK; ID organization_id FK; Email email UK; String username UK; String full_name; Enum role; Phone phone_number UK; Date dob; String gender; Url avatar; DateTime email_verified_at; Bool is_active; DateTime last_login_at; DateTime created_at; DateTime deleted_at')
+E('User', 'Người dùng', ['users'], 'ID id PK; ID organization_id FK; Email email UK; String username UK; String full_name; Enum role; Phone phone_number UK; Date dob; String gender; Url avatar; DateTime email_verified_at; String first_login_step; Bool is_active; DateTime last_login_at; DateTime created_at; DateTime deleted_at')
 E('Device', 'Thiết bị cài app', ['user_devices', 'device_installations'], 'ID id PK; ID user_id FK; String device_uuid; String device_model; String os_version; String app_version; String push_token; Bool notifications_enabled; DateTime last_seen_at; DateTime revoked_at')
 E('AuthSession', 'Phiên đăng nhập', ['auth_refresh_tokens'], 'ID id PK; ID user_id FK; ID family_id; DateTime created_at; DateTime expires_at; DateTime revoked_at')
 E('Building', 'Công trình', ['buildings', 'building_locations'], 'ID id PK; ID organization_id FK; ID created_by FK; ID signed_plan_document_id FK; String name; String building_type; Int total_floors; Decimal floor_area_square_meters; String facility_head_name; Phone facility_head_phone; Json on_site_force; Json emergency_contacts; Enum visibility; String address; String city; String district; Decimal latitude; Decimal longitude; Bool is_active; DateTime created_at; DateTime deleted_at')
@@ -96,6 +114,7 @@ E('ScenarioDraft', 'Bản nháp kịch bản', ['scenario_drafts'], 'ID id PK; I
 E('ScenarioVersion', 'Phiên bản kịch bản (bất biến)', ['scenario_versions'], 'ID id PK; ID scenario_id FK; ID revision_id FK; ID infrastructure_id FK; ID created_by FK; Int version_number; String name; Int time_limit_seconds; Int random_seed; Json spawn_config; Json goal_config; Json fire_source_config; Json npc_config; Json scoring_config; Json learning_objectives; Json rubric; String scenario_hash; DateTime created_at')
 E('FireInfrastructure', 'Hạ tầng PCCC của một phiên bản IFC (có phiên bản, khóa khi đạt thẩm định)', ['fire_infrastructures'], 'ID id PK; ID revision_id FK; ID building_id FK; ID organization_id FK; ID created_by FK; ID submitted_by FK; ID decided_by FK; Int version_number; String status; Json geometry; String runtime_version; Json items; String content_hash; Text decision_reason; DateTime created_at; DateTime updated_at; DateTime submitted_at; DateTime decided_at')
 E('ContentReview', 'Thẩm định nội dung kịch bản',['scenario_content_reviews'], 'ID id PK; ID scenario_version_id FK; ID submitted_by FK; ID reviewed_by FK; Enum status; Text reason; DateTime submitted_at; DateTime reviewed_at')
+E('ExpertReviewAssignment', 'Việc thẩm định được giao cho một Chuyên viên PCCC (xoay vòng hoặc quản trị gán lại); review_id trỏ tới scenario_content_reviews hoặc fire_infrastructures theo review_kind, không có khóa ngoại', ['expert_review_assignments'], 'String review_kind PK; ID review_id PK; ID assignee_id FK; ID assigned_by FK; Enum source; Text reason; DateTime assigned_at')
 E('RuntimeVersion', 'Phiên bản app Unity được hỗ trợ', ['runtime_compatibility_catalog'], 'ID id PK; String runtime_version; String protocol_version; String manifest_schema_version; Json capabilities; Bool is_active')
 E('PlaytestSession', 'Phiên chơi thử của tổ chức', ['playtest_sessions', 'playtest_runtime_state', 'playtest_package_pins'], 'ID id PK; ID scenario_version_id FK; ID scenario_draft_id FK; ID building_id FK; ID entitlement_id FK; ID created_by FK; Enum status; String runtime_version; DateTime started_at; DateTime ended_at; Json completion')
 E('PlaytestEvent', 'Sự kiện trong phiên chơi thử', ['playtest_events'], 'ID playtest_id PK, FK; ID event_id PK; Int sequence; String event_type; Json payload; DateTime occurred_at')
@@ -179,7 +198,7 @@ DOM('Mô hình IFC & xử lý', 'Mỗi công trình có nhiều phiên bản mô
     ScenarioVersion ||--o{ RevisionReview : "được duyệt cùng"
     User ||--o{ RevisionReview : "duyệt"''')
 DOM('Kịch bản & chơi thử', 'Kịch bản gắn với một công trình. Người soạn sửa bản nháp nhiều lần, rồi chốt thành **phiên bản bất biến**. Tổ chức chơi thử phiên bản đó trước khi phát hành.',
-    'FireInfrastructure Scenario ScenarioDraft ScenarioVersion ContentReview RuntimeVersion PlaytestSession PlaytestEvent', '''
+    'FireInfrastructure Scenario ScenarioDraft ScenarioVersion ContentReview ExpertReviewAssignment RuntimeVersion PlaytestSession PlaytestEvent', '''
     Revision ||--o{ FireInfrastructure : "có hạ tầng PCCC"
     User ||--o{ FireInfrastructure : "lập"
     FireInfrastructure |o--o{ ScenarioDraft : "làm nền cho"
@@ -191,6 +210,10 @@ DOM('Kịch bản & chơi thử', 'Kịch bản gắn với một công trình. 
     Scenario ||--o{ ScenarioVersion : "chốt thành"
     Revision ||--o{ ScenarioVersion : "làm nền cho"
     ScenarioVersion ||--o| ContentReview : "được thẩm định nội dung"
+    ContentReview ||--o| ExpertReviewAssignment : "được giao cho (review_kind Scenario)"
+    FireInfrastructure ||--o{ ExpertReviewAssignment : "được giao cho (review_kind Infrastructure)"
+    User ||--o{ ExpertReviewAssignment : "được giao thẩm định"
+    User |o--o{ ExpertReviewAssignment : "gán lại"
     ScenarioVersion ||--o{ PlaytestSession : "được chơi thử"
     ScenarioDraft |o--o{ PlaytestSession : "được chơi thử"
     ServiceEntitlement |o--o{ PlaytestSession : "trừ lượt chơi thử"
@@ -281,10 +304,11 @@ DOMAIN_OF = {e: i for i, (_, _, es, _) in enumerate(D) for e in es}
 assert set(DOMAIN_OF) == set(L), set(L) ^ set(DOMAIN_OF)
 
 EXCLUDED = [
-    ('Mã/OTP tạm thời và hàng đợi gửi email', ['auth_google_onboarding_sessions', 'registration_email_challenges', 'registration_otp_email_jobs', 'local_password_reset_tokens', 'password_reset_email_jobs', 'email_verification_tokens', 'email_verification_jobs']),
+    ('Mã/OTP tạm thời và hàng đợi gửi email', ['auth_google_onboarding_sessions', 'registration_email_challenges', 'registration_otp_email_jobs', 'local_password_reset_tokens', 'password_reset_email_jobs', 'email_verification_tokens', 'email_verification_jobs', 'first_login_verifications', 'first_login_email_jobs']),
     ('Phiên tải file và dọn object trên S3', ['avatar_upload_intents', 'avatar_object_cleanups', 'ifc_upload_intents', 'ifc_upload_attempts', 'ifc_object_cleanup', 'learn_media_images', 'knowledge_source_files']),
     ('Outbox, giao job qua Redis/HTTP, kết quả tạm của worker', ['integration_outbox_events', 'integration_event_consumptions', 'processing_delivery_receipts', 'processing_stream_deliveries', 'processing_stream_state', 'processing_stream_rejections', 'processing_stream_retry_receipts', 'processing_candidate_outputs']),
     ('Bước chuẩn bị trước khi vào phiên', ['training_session_preparations', 'playtest_handoffs']),
+    ('Con trỏ xoay vòng giao việc thẩm định (một dòng)', ['expert_review_rotation']),
     ('Quy trình thanh toán nhiều bước (checkout, giữ chỗ, webhook, cấp quyền)', ['billing_checkout_operations', 'billing_service_reservations', 'billing_upgrade_reservations', 'payos_webhook_inbox', 'payment_provisioning_records']),
     ('Biên nhận chống gửi lặp (Idempotency-Key)', RECEIPTS),
 ]
@@ -319,6 +343,7 @@ n_fk = sum(len(fks(t)) for t in TABLES)
 n_cols = sum(len(cols[t]) for t in TABLES)
 emit('# Fire3D — Mô hình dữ liệu Logical & Physical', '',
      f'Sinh từ schema PostgreSQL thật trên production (Supabase Singapore, đối chiếu ngày 27/10/2026, 136 migration; đã bỏ trước bảng `revision_processing_logs` và 2 enum của nó, xóa ở đợt dọn dẹp cùng ngày), cộng phần thay đổi của các migration BE từ 23/11 đến 25/11/2026 (BE main `f589374`, 155 migration: hạ tầng PCCC, phiếu thông tin cơ sở PC06, vai trò Chuyên viên PCCC, hạn mức xử lý IFC; đã bỏ bảng `revision_style_selections`), lấy từ một database dựng tại máy bằng chính các migration đó. '
+     f'Cập nhật 29/11/2026 theo BE main `f1c0790` (167 migration): thêm bốn bảng `expert_review_assignments`, `expert_review_rotation` (giao việc thẩm định xoay vòng, BE#242), `first_login_verifications`, `first_login_email_jobs` (xác minh email lần đăng nhập đầu của Chuyên viên PCCC, BE#235), cột `users.first_login_step` và bỏ ràng buộc cũ `users_check` (BE#237). **Phần này viết từ SQL của migration, chưa xuất lại từ database production.** '
      f'**Logical:** {len(L)} thực thể, {len(MN)} quan hệ nhiều-nhiều. '
      f'**Physical:** {len(TABLES)} bảng, {n_cols} cột, {n_fk} khóa ngoại, {len(S["enums"])} kiểu enum '
      f'(chưa tính bảng hệ thống `__EFMigrationsHistory` của EF Core).', '')
@@ -404,7 +429,7 @@ emit('')
 
 emit('## Phần B — Mô hình physical', '',
      '### Quy ước', '',
-     '- Mỗi cột ghi `kiểu tên khóa "ghi chú"`. Khóa: `PK` khóa chính, `FK` khóa ngoại, `UK` UNIQUE một cột. Ghi chú `NULL` là cột cho phép NULL; cột không ghi là **NOT NULL**. `numeric` ghi độ chính xác trong ghi chú, ví dụ `"(14,2)"`.',
+     '- Mỗi cột ghi `kiểu tên khóa "ghi chú"`. Khóa: `PK` khóa chính, `FK` khóa ngoại, `UK` UNIQUE một cột hoặc index UNIQUE vô điều kiện trên cột đó. Ghi chú `NULL` là cột cho phép NULL; cột không ghi là **NOT NULL**. `numeric` ghi độ chính xác trong ghi chú, ví dụ `"(14,2)"`.',
      '- Viết tắt kiểu: `timestamptz` = `timestamp with time zone`, `varchar(n)` = `character varying(n)`, `int` = `integer`, `bool` = `boolean`.',
      '- Nhãn trên đường nối là **cột khóa ngoại** ở bảng con. Bản số suy ra từ schema: khóa ngoại NULL được thì phía cha là `|o`; khóa ngoại trùng một UNIQUE thì phía con là `o|` (1:1).',
      '- Bảng thuộc nhóm khác chỉ vẽ cột khóa chính, ghi chú số nhóm. Ký hiệu bản số giải thích ở `1-Logical.md`.',
@@ -419,7 +444,7 @@ for gi, (title, ts) in enumerate(PGROUPS):
     lines, n_own, n_ext, n_rel = phys_diagram(gi)
     emit(*lines)
     emit(f'*{n_own} bảng, {n_rel} khóa ngoại' + (f', {n_ext} bảng ở nhóm khác.*' if n_ext else '.*'), '')
-    comp = [(t, u) for t in ts for u in uniques(t) if len(u) > 1]
+    comp = [(t, u) for t in ts for u in unconditional_uniques(t) if len(u) > 1]
     casc = [(k['t'], k['ref'], k['del']) for t in ts for k in fks(t) if k['del'] in 'cn']
     if comp: emit('- **UNIQUE nhiều cột:** ' + '; '.join(f'`{t}({", ".join(u)})`' for t, u in comp))
     if casc: emit('- **Xóa dây chuyền:** ' + '; '.join(f'`{t}` → `{r}` ON DELETE {DEL[d]}' for t, r, d in casc))
@@ -456,8 +481,7 @@ def ascii_slug(name, sep):
     plain = unicodedata.normalize('NFD', name.replace('đ', 'd').replace('Đ', 'D'))
     plain = ''.join(ch for ch in plain if not unicodedata.combining(ch))
     return re.sub(r'[^A-Za-z0-9]+', sep, plain).strip(sep).lower()
-SIMPLE_IDX = re.compile(r'CREATE (UNIQUE )?INDEX (\S+) ON \S+ USING (\w+) \(([^()]*)\)$')
-db = ['// Fire3D physical model, generated from the production PostgreSQL schema (Supabase Singapore, checked 2026-10-27, 136 migrations; revision_processing_logs and its two enums already left out, dropped by the same-day cleanup), plus the delta of the BE migrations of 2026-11-23..25 (BE main f589374, 155 migrations) read from a local database built from those migrations.',
+db = ['// Fire3D physical model, generated from the production PostgreSQL schema (Supabase Singapore, checked 2026-10-27, 136 migrations; revision_processing_logs and its two enums already left out, dropped by the same-day cleanup), plus the delta of the BE migrations of 2026-11-23..25 (BE main f589374, 155 migrations) read from a local database built from those migrations, plus the 2026-11-26..29 additions (BE main f1c0790, 167 migrations: expert_review_assignments, expert_review_rotation, first_login_verifications, first_login_email_jobs, users.first_login_step, users_check dropped) written from the migration SQL, not re-exported from production.',
       '// Paste into https://dbdiagram.io . Tables are grouped like 2-Physical.md (B1-B12).', '',
       "Project fire3d {\n  database_type: 'PostgreSQL'\n}", '']
 for e in sorted(S['enums'], key=lambda e: e['name']):
